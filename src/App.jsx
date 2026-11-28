@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useAuth } from './context/AuthContext';
 import { useConfig } from './context/ConfigContext';
-import { initPostHog, logFeatureView, logFeatureClick, subscribeToPresence, FEATURE_NAMES, trackNavigationEvent, trackGpaEvent, trackPostHogPageView } from './lib/analytics';
+import { initPostHog, logFeatureView, logFeatureClick, FEATURE_NAMES, trackNavigationEvent, trackGpaEvent, trackPostHogPageView } from './lib/analytics';
+import { initGlobalPresence } from './lib/presenceService';
 import Auth from './components/Auth';
 import HomeDashboard from './components/HomeDashboard';
 import ProfilePage from './components/ProfilePage';
@@ -195,12 +196,8 @@ function App() {
     // Log view unconditionally so PostHog tracks every visitor & view
     logFeatureView(activeViewName, user);
 
-    if (user && user.email) {
-      const unsubscribe = subscribeToPresence(user, activeViewName);
-      return () => {
-        if (typeof unsubscribe === 'function') unsubscribe();
-      };
-    }
+    // Every visitor joins the live presence channel, signed in or not
+    initGlobalPresence(user, activeViewName);
   }, [user, view, isGpaOpen]);
 
   if (loading) {

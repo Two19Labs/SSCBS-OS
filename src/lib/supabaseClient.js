@@ -22,3 +22,20 @@ export const supabase = createClient(
 );
 
 export const hasValidCredentials = !isPlaceholder;
+
+// Online presence gets its own connection that never signs in, so every tab joins the
+// presence channel the same way a guest does. On the shared, signed-in connection,
+// tabs can be dropped from the channel once their user token is applied. The presence
+// payload carries only ids, so it needs no session. The worker keeps heartbeats going
+// in background tabs, where browsers throttle timers.
+export const presenceClient = hasValidCredentials
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: 'sscbs-os-presence',
+      },
+      realtime: { worker: true },
+    })
+  : null;

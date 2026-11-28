@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, hasValidCredentials } from '../lib/supabaseClient';
-import { touchUserActivity, identifyPostHogUser, resetPostHogUser, trackAuthEvent } from '../lib/analytics';
+import { touchUserActivity, identifyPostHogUser, resetPostHogUser, trackAuthEvent, trackException } from '../lib/analytics';
 
 const AuthContext = createContext({
   user: null,
@@ -221,17 +221,21 @@ export const AuthProvider = ({ children }) => {
         .eq('user_id', data.user.id)
         .maybeSingle();
 
-      if (!selectError) {
-        const existingSettings = progressData?.settings || {};
-        const newSettings = { ...existingSettings, ...profileData, email: data.user.email };
+      if (selectError) throw selectError;
 
-        await supabase
-          .from('user_progress')
-          .update({ settings: newSettings })
-          .eq('user_id', data.user.id);
-      }
+      const existingSettings = progressData?.settings || {};
+      const newSettings = { ...existingSettings, ...profileData, email: data.user.email };
+
+      // Upsert: a missing row (e.g. the sign-up trigger didn't run) is created, not skipped
+      const { error: saveError } = await supabase
+        .from('user_progress')
+        .upsert({ user_id: data.user.id, settings: newSettings }, { onConflict: 'user_id' });
+      if (saveError) throw saveError;
     } catch (e) {
+      // The login profile above is already saved, so the student isn't blocked;
+      // report it so a failing sync is visible instead of silent.
       console.error('Error updating user_progress profile settings:', e);
+      trackException(e, { context: 'updateProfile:user_progress_sync' });
     }
 
     setUser(data.user);

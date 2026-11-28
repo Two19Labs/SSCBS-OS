@@ -5,11 +5,39 @@ import { supabase, hasValidCredentials } from '../lib/supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import { useConfig } from '../context/ConfigContext';
 import { isAdminEmail } from '../lib/admin';
-import { subscribeToPresence, fetchAnalyticsData, FEATURE_NAMES, trackAdminEvent } from '../lib/analytics';
+import { fetchAnalyticsData, FEATURE_NAMES, trackAdminEvent } from '../lib/analytics';
+import { subscribeToPresence, isMobileDevice } from '../lib/presenceService';
 import { DEMO_SOCIETIES, CATEGORIES } from '../data/societies';
 import DateTimePicker from './DateTimePicker';
 import { parseNoticeText, SAMPLE_WHATSAPP_NOTICE } from '../utils/noticeParser';
 import './AdminConsolePage.css';
+
+const SETUP_COURSES = ['BMS', 'BBA FIA', 'Bsc Comp Sci'];
+
+// In-browser version of the rule in supabase/admin_student_stats.sql, used only until
+// that SQL is installed. It can't see email confirmation, which lives in auth.users.
+function isSetUpProfile(u) {
+  return /@sscbs\.du\.ac\.in$/i.test(u.email || '') &&
+    Boolean(u.name) && u.name !== 'Anonymous Student' &&
+    SETUP_COURSES.includes(u.course) &&
+    /^[1-8]$/.test(u.semester || '') &&
+    Boolean(u.section) && !['Unset', 'N/A'].includes(u.section);
+}
+
+function formatLastSeen(ms, now) {
+  if (!ms) return 'Never';
+  const diff = Math.max(0, now - ms);
+  if (diff < 3600000) return `${Math.max(1, Math.floor(diff / 60000))} mins ago`;
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)} hours ago`;
+  return `${Math.floor(diff / 86400000)} days ago`;
+}
+
+function formatDuration(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  if (s < 60) return `${s}s`;
+  if (s < 3600) return `${Math.floor(s / 60)}m`;
+  return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+}
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const FULL_DAYS = {
@@ -639,7 +667,11 @@ function AdminConsoleContent({ onBack }) {
   };
 
   // Analytics & Real-time Presence states
+  // Every user_progress row (the Societies tab reads bookmarks from these)
   const [analyticsUsers, setAnalyticsUsers] = useState([]);
+  // admin_student_stats() result: set-up students only (null until loaded or if the SQL isn't installed)
+  const [studentStats, setStudentStats] = useState(null);
+  const [studentStatsMissing, setStudentStatsMissing] = useState(false);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCourse, setFilterCourse] = useState('All');
@@ -821,6 +853,43 @@ function AdminConsoleContent({ onBack }) {
     };
   }, [user]);
 
+  // Set-up students: the only people the Demographics tab counts, charts and lists
+  const directoryStudents = useMemo(() => {
+    if (studentStats && Array.isArray(studentStats.students)) {
+      return studentStats.students.map(s => {
+        const ms = s.last_seen ? new Date(s.last_seen).getTime() : 0;
+        return {
+          id: s.id,
+          name: s.name || 'Student',
+          email: s.email || '',
+          course: s.course,
+          semester: String(s.semester),
+          section: s.section,
+          lastActiveMs: isNaN(ms) ? 0 : ms,
+        };
+      });
+    }
+    return analyticsUsers.filter(isSetUpProfile);
+  }, [studentStats, analyticsUsers]);
+
+  // Live presence carries only ids; names and courses come from the database
+  const profileById = useMemo(() => {
+    const map = new Map();
+    analyticsUsers.forEach(u => map.set(u.id, u));
+    directoryStudents.forEach(u => map.set(u.id, { ...u, isSetUp: true }));
+    return map;
+  }, [analyticsUsers, directoryStudents]);
+
+  const onlineUserIds = useMemo(
+    () => new Set(onlinePresence.filter(p => p.isRegistered).map(p => p.userId)),
+    [onlinePresence]
+  );
+  // Everyone else with SSCBS OS open (this admin tab is listed in the roster, not counted)
+  const othersOnline = onlinePresence.filter(p => !p.isSelf);
+  const onlineStudentsCount = othersOnline.filter(p => p.isRegistered && profileById.get(p.userId)?.isSetUp).length;
+  const onlineVisitorsCount = othersOnline.length - onlineStudentsCount;
+  const onlineBackgroundCount = othersOnline.filter(p => p.visible === false).length;
+
   // 📈 Fetch REAL Analytics event series from Supabase
   useEffect(() => {
     fetchAnalyticsData(analyticsTimeRange).then(summary => {
@@ -858,106 +927,61 @@ function AdminConsoleContent({ onBack }) {
       ];
       mockUsers.sort((a, b) => b.lastActiveMs - a.lastActiveMs);
       setAnalyticsUsers(mockUsers);
+      setStudentStats(null);
+      setStudentStatsMissing(false);
       setLoadingAnalytics(false);
       return;
     }
 
     try {
-      // 1. Query registered users and profiles from user_progress
-      const { data: progressRows, error: progressError } = await supabase
-        .from('user_progress')
-        .select('user_id, settings, updated_at');
+      // 1. Every user_progress row, a page at a time. The API returns at most
+      //    1,000 rows per request, so a single select silently stops at 1,000.
+      const PAGE = 1000;
+      const progressRows = [];
+      let progressError = null;
+      for (let from = 0; ; from += PAGE) {
+        const { data, error } = await supabase
+          .from('user_progress')
+          .select('user_id, settings, updated_at')
+          .order('updated_at', { ascending: false })
+          .order('user_id', { ascending: true })
+          .range(from, from + PAGE - 1);
+        if (error) { progressError = error; break; }
+        if (!Array.isArray(data)) break;
+        progressRows.push(...data);
+        if (data.length < PAGE) break;
+      }
 
-      // 2. Fetch live presence ping timestamps from active_presence
-      let presenceMap = {};
-      try {
-        const { data: presenceRows } = await supabase
-          .from('active_presence')
-          .select('user_id, email, last_ping');
-        if (presenceRows) {
-          presenceRows.forEach(p => {
-            const key = p.user_id || p.email;
-            if (key) {
-              const pingMs = new Date(p.last_ping).getTime();
-              if (!isNaN(pingMs)) {
-                presenceMap[key] = Math.max(presenceMap[key] || 0, pingMs);
-              }
-            }
-          });
-        }
-      } catch (e) {}
-
-      // 3. Fetch latest feature activity logs from analytics_events
-      let analyticsMap = {};
-      try {
-        const { data: eventRows } = await supabase
-          .from('analytics_events')
-          .select('user_id, created_at')
-          .order('created_at', { ascending: false })
-          .limit(1000);
-        if (eventRows) {
-          eventRows.forEach(ev => {
-            if (ev.user_id) {
-              const evMs = new Date(ev.created_at).getTime();
-              if (!isNaN(evMs)) {
-                analyticsMap[ev.user_id] = Math.max(analyticsMap[ev.user_id] || 0, evMs);
-              }
-            }
-          });
-        }
-      } catch (e) {}
+      // 2. Set-up student totals and directory (supabase/admin_student_stats.sql)
+      const { data: stats, error: statsError } = await supabase.rpc('admin_student_stats');
+      if (!statsError && stats && Array.isArray(stats.students)) {
+        setStudentStats(stats);
+        setStudentStatsMissing(false);
+      } else {
+        if (statsError) console.warn('admin_student_stats unavailable, using in-browser rule:', statsError.message);
+        setStudentStats(null);
+        setStudentStatsMissing(true);
+      }
 
       if (progressError) {
         console.error('Error fetching demographics:', progressError);
         setSaveStatus({ type: 'error', message: progressError.message || 'Failed to load student demographics.' });
       } else {
-        const now = Date.now();
-        const formatted = (progressRows || []).map(row => {
+        const formatted = progressRows.map(row => {
           const profile = row.settings || {};
-          const updatedAtMs = new Date(row.updated_at).getTime();
-          const email = profile.email || '';
-          const userId = row.user_id;
-
-          const presenceMs = presenceMap[userId] || presenceMap[email] || 0;
-          const eventMs = analyticsMap[userId] || 0;
-
-          // Crucial: Determine absolute latest activity timestamp across all sources
-          const lastActiveMs = Math.max(
-            isNaN(updatedAtMs) ? 0 : updatedAtMs,
-            presenceMs,
-            eventMs
-          );
-
-          const diffMs = Math.max(0, now - lastActiveMs);
-
-          let lastActive = 'Offline';
-          if (diffMs < 60000 * 5) {
-            lastActive = 'Online';
-          } else if (diffMs < 60000 * 60) {
-            lastActive = `${Math.floor(diffMs / 60000)} mins ago`;
-          } else if (diffMs < 60000 * 60 * 24) {
-            lastActive = `${Math.floor(diffMs / (60000 * 60))} hours ago`;
-          } else {
-            lastActive = `${Math.floor(diffMs / (60000 * 60 * 24))} days ago`;
-          }
-
+          const lastActiveMs = new Date(row.updated_at).getTime();
           return {
             id: row.user_id,
             name: profile.full_name || 'Anonymous Student',
-            email: email || 'No Email Sync',
+            email: profile.email || 'No Email Sync',
             course: profile.course || 'Unset',
             semester: profile.semester ? String(profile.semester) : 'Unset',
             section: profile.section || 'Unset',
-            lastActive,
-            lastActiveMs,
+            lastActiveMs: isNaN(lastActiveMs) ? 0 : lastActiveMs,
             societyBookmarks: Array.isArray(profile.society_bookmarks) ? profile.society_bookmarks : [],
             societyFilledForms: Array.isArray(profile.society_filled_forms) ? profile.society_filled_forms : [],
           };
         });
-
-        // SORT DESCENDING BY LAST ACTIVITY TIMESTAMP (MOST RECENT FIRST)
-        formatted.sort((a, b) => b.lastActiveMs - a.lastActiveMs);
-
         setAnalyticsUsers(formatted);
       }
     } catch (err) {
@@ -3150,7 +3174,7 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                 marginBottom: '20px',
                 display: 'flex',
                 alignItems: 'center',
-                justify: 'space-between',
+                justifyContent: 'space-between',
                 boxShadow: '0 4px 14px rgba(236, 72, 153, 0.08)'
               }}
             >
@@ -3181,18 +3205,32 @@ Extract ALL timetable blocks from the attached Excel file now:`;
               <div className="stat-card-admin highlight-online">
                 <div className="card-icon">🟢</div>
                 <h4>Online Right Now</h4>
-                <p className="stat-number">{onlinePresence.length}</p>
-                <p className="stat-subtitle">Students active on OS shell</p>
+                <p className="stat-number">{othersOnline.length}</p>
+                <p className="stat-subtitle">
+                  {onlineStudentsCount} students • {onlineVisitorsCount} visitors
+                  {onlineBackgroundCount > 0 ? ` • ${onlineBackgroundCount} in background` : ''}
+                </p>
               </div>
               <div className="stat-card-admin">
                 <div className="card-icon">👥</div>
                 <h4>Total Students</h4>
-                <p className="stat-number">
-                  {analyticsUsers.filter(u => ['BMS', 'BBA FIA', 'Bsc Comp Sci'].includes(u.course)).length}
+                <p className="stat-number">{directoryStudents.length}</p>
+                <p className="stat-subtitle">
+                  {studentStats
+                    ? `Set-up @sscbs.du.ac.in profiles • ${studentStats.excluded?.incomplete ?? 0} incomplete, ${studentStats.excluded?.invalid_domain ?? 0} other domains, ${studentStats.excluded?.unconfirmed ?? 0} unconfirmed left out of ${studentStats.total_signups ?? 0} sign-ups`
+                    : 'Set-up @sscbs.du.ac.in profiles'}
                 </p>
-                <p className="stat-subtitle">Verified student profiles</p>
               </div>
             </div>
+
+            {studentStatsMissing && (
+              <div className="no-registry-results" style={{ marginBottom: '20px' }}>
+                <p>
+                  ⚠️ Run <code>supabase/admin_student_stats.sql</code> in the Supabase SQL editor for exact totals.
+                  Until then, counts are worked out in the browser and can't exclude unconfirmed emails.
+                </p>
+              </div>
+            )}
 
             {/* REAL-TIME ONLINE PRESENCE ROSTER CARD */}
             <div className="registry-card-admin presence-card-container">
@@ -3200,17 +3238,17 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                 <div>
                   <h3>🟢 Real-Time Online Presence Roster</h3>
                   <p className="section-desc-small">
-                    Active students currently connected to SSCBS OS shell & features (refreshes live every 1s).
+                    Everyone with SSCBS OS open right now. People appear the moment they open it and drop off as soon as they close it.
                   </p>
                 </div>
                 <span className="live-presence-indicator">
-                  {onlinePresence.length} Active Now • Real-Time 1s
+                  {othersOnline.length} Online • Live
                 </span>
               </div>
 
               {onlinePresence.length === 0 ? (
                 <div className="no-registry-results">
-                  <p>No active students connected right now. Perform actions in the OS shell to trigger real-time presence.</p>
+                  <p>Connecting to live presence…</p>
                 </div>
               ) : (
                 <div className="table-scroll-container-admin">
@@ -3220,15 +3258,25 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                         <th>Student</th>
                         <th>Course & Section</th>
                         <th>Active Feature / Page</th>
-                        <th>Device Shell</th>
-                        <th>Last Ping</th>
+                        <th>Device</th>
+                        <th>Status</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[...onlinePresence]
-                        .sort((a, b) => (b.lastPing || 0) - (a.lastPing || 0))
+                        .sort((a, b) =>
+                          (Number(Boolean(b.isSelf)) - Number(Boolean(a.isSelf))) ||
+                          (Number(b.visible !== false) - Number(a.visible !== false)) ||
+                          ((b.lastActiveAt || 0) - (a.lastActiveAt || 0)))
                         .map((usr) => {
-                          const pingDiffSec = Math.max(0, Math.floor((tickerNow - (usr.lastPing || tickerNow)) / 1000));
+                          const profile = usr.isRegistered ? profileById.get(usr.userId) : null;
+                          const isStudent = Boolean(profile?.isSetUp);
+                          const displayName = usr.isSelf
+                            ? `${profile?.name || 'You'} (you)`
+                            : isStudent ? profile.name : usr.isRegistered ? (profile?.name && profile.name !== 'Anonymous Student' ? profile.name : 'Signed-in user') : 'Visitor';
+                          const subText = isStudent || (usr.isRegistered && profile?.email && profile.email !== 'No Email Sync')
+                            ? profile.email
+                            : usr.isRegistered ? 'Profile not set up' : 'Not signed in';
                           const featKey = usr.currentView || 'home';
                           const featStyleMap = {
                             home: { bg: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', border: 'rgba(59, 130, 246, 0.3)' },
@@ -3244,21 +3292,23 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                             admin: { bg: 'rgba(234, 179, 8, 0.12)', color: '#eab308', border: 'rgba(234, 179, 8, 0.3)' }
                           };
                           const chipStyle = featStyleMap[featKey] || featStyleMap.home;
+                          const isActive = usr.visible !== false;
+                          const onPageFor = formatDuration(tickerNow - (usr.lastActiveAt || tickerNow));
 
                           return (
-                            <tr key={usr.session_id || usr.id || usr.email}>
+                            <tr key={usr.sessionId} style={isActive ? undefined : { opacity: 0.6 }}>
                               <td>
                                 <div className="student-name-cell">
-                                  <span className="online-avatar-badge">{usr.name ? usr.name.charAt(0).toUpperCase() : 'S'}</span>
+                                  <span className="online-avatar-badge">{displayName.charAt(0).toUpperCase()}</span>
                                   <div>
-                                    <strong className="student-name-text">{usr.name}</strong>
-                                    <span className="student-email-text">{usr.email}</span>
+                                    <strong className="student-name-text">{displayName}</strong>
+                                    <span className="student-email-text">{subText}</span>
                                   </div>
                                 </div>
                               </td>
                               <td>
                                 <span className="course-sem-chip">
-                                  {usr.course} • Sem {usr.semester} {usr.section && usr.section !== 'N/A' ? `(${usr.section})` : ''}
+                                  {isStudent ? `${profile.course} • Sem ${profile.semester} (${profile.section})` : '—'}
                                 </span>
                               </td>
                               <td>
@@ -3273,15 +3323,15 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                                     borderRadius: '6px'
                                   }}
                                 >
-                                  ⚡ {usr.viewLabel || FEATURE_NAMES[featKey] || 'Home Dashboard'}
+                                  ⚡ {FEATURE_NAMES[featKey] || featKey}
                                 </span>
                               </td>
                               <td>
-                                <span className="device-chip">{usr.device}</span>
+                                <span className="device-chip">{isMobileDevice(usr.device) ? '📱' : '💻'} {usr.device}</span>
                               </td>
                               <td>
                                 <span className="ping-time-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                                  {pingDiffSec === 0 ? 'Live (Just now)' : `${pingDiffSec}s ago`}
+                                  {isActive ? `● Active • ${onPageFor}` : `Background • ${onPageFor}`}
                                 </span>
                               </td>
                             </tr>
@@ -3303,9 +3353,9 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                   <h3>Course Distribution</h3>
                 </div>
                 {(() => {
-                  const bmsCount = analyticsUsers.filter(u => u.course === 'BMS').length;
-                  const fiaCount = analyticsUsers.filter(u => u.course === 'BBA FIA').length;
-                  const csCount = analyticsUsers.filter(u => u.course === 'Bsc Comp Sci').length;
+                  const bmsCount = directoryStudents.filter(u => u.course === 'BMS').length;
+                  const fiaCount = directoryStudents.filter(u => u.course === 'BBA FIA').length;
+                  const csCount = directoryStudents.filter(u => u.course === 'Bsc Comp Sci').length;
                   const total = bmsCount + fiaCount + csCount;
 
                   const bmsPct = total > 0 ? Math.round((bmsCount / total) * 100) : 0;
@@ -3382,7 +3432,7 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                 {(() => {
                   const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
                   const yearLabels = ['1st Year', '1st Year', '2nd Year', '2nd Year', '3rd Year', '3rd Year', '4th Year', '4th Year'];
-                  const counts = semesters.map(s => analyticsUsers.filter(u => u.semester === String(s)).length);
+                  const counts = semesters.map(s => directoryStudents.filter(u => u.semester === String(s)).length);
                   const maxVal = Math.max(...counts, 1);
 
                   return (
@@ -3466,7 +3516,7 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                   <p>Loading student directory...</p>
                 </div>
               ) : (() => {
-                const filtered = analyticsUsers
+                const filtered = directoryStudents
                   .filter(u => {
                     const matchSearch = u.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                                         u.email.toLowerCase().includes(searchQuery.toLowerCase());
@@ -3524,10 +3574,10 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                                 </span>
                               </td>
                               <td>
-                                {student.lastActive === 'Online' ? (
+                                {onlineUserIds.has(student.id) ? (
                                   <span className="registry-status-online">Online</span>
                                 ) : (
-                                  <span className="registry-status-offline">{student.lastActive}</span>
+                                  <span className="registry-status-offline">{formatLastSeen(student.lastActiveMs, tickerNow)}</span>
                                 )}
                               </td>
                             </tr>
@@ -3548,10 +3598,10 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                               <strong className="student-card-name">{student.name}</strong>
                               <span className="student-card-email">{student.email}</span>
                             </div>
-                            {student.lastActive === 'Online' ? (
+                            {onlineUserIds.has(student.id) ? (
                               <span className="registry-status-online">Online</span>
                             ) : (
-                              <span className="registry-status-offline">{student.lastActive}</span>
+                              <span className="registry-status-offline">{formatLastSeen(student.lastActiveMs, tickerNow)}</span>
                             )}
                           </div>
                           <div className="student-card-meta">
