@@ -3215,11 +3215,6 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                 <div className="card-icon">👥</div>
                 <h4>Total Students</h4>
                 <p className="stat-number">{directoryStudents.length}</p>
-                <p className="stat-subtitle">
-                  {studentStats
-                    ? `Set-up @sscbs.du.ac.in profiles • ${studentStats.excluded?.incomplete ?? 0} incomplete, ${studentStats.excluded?.invalid_domain ?? 0} other domains, ${studentStats.excluded?.unconfirmed ?? 0} unconfirmed left out of ${studentStats.total_signups ?? 0} sign-ups`
-                    : 'Set-up @sscbs.du.ac.in profiles'}
-                </p>
               </div>
             </div>
 
