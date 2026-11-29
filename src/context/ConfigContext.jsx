@@ -8,7 +8,6 @@ const DEFAULT_FEATURE_FLAGS = {
   'team-finder': true,
   'waiver': true,
   'gpa': true,
-  'pyqs': false,
   'buzz': true,
   'contact': true,
 };

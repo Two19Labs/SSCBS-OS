@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { useTimetable } from '../context/TimetableContext';
 import { supabase, hasValidCredentials } from '../lib/supabaseClient';
+import { isExamSeason } from '../lib/academicSeason';
 import timetablesData from '../data/timetables.json';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -99,8 +100,8 @@ export function useNotificationEngine() {
       const hasProfile = Boolean(course && semester && section);
 
       // ── [#1] Upcoming Class Countdown (5 Minutes Before Class) ──
-      // Only process class countdowns if student profile is configured AND today is not a holiday
-      if (hasProfile && !todayHoliday) {
+      // Only process class countdowns if student profile is configured AND today is not a holiday or exam season
+      if (hasProfile && !todayHoliday && !isExamSeason(todayDateStr)) {
         const userSchedule = getTimetable ? getTimetable(course, semester, section) : null;
         const todayClasses = userSchedule && userSchedule[currentDay] ? userSchedule[currentDay] : [];
 

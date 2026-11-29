@@ -4057,7 +4057,6 @@ Extract ALL timetable blocks from the attached Excel file now:`;
                 { id: 'team-finder', label: 'Team Finder & Competition Hub', desc: 'Allow students to post and find competition team openings' },
                 { id: 'waiver', label: 'Attendance Tool', desc: 'Interactive attendance calculation, clearance, and CDC attendance tool' },
                 { id: 'gpa', label: 'GPA Calculator', desc: 'Official DU schema calculator' },
-                { id: 'pyqs', label: 'PYQs & Resources', desc: 'Access to previous year questions' },
                 { id: 'buzz', label: 'Campus Buzz', notice: 'Notice board and announcements' }
               ].map(feature => (
                 <div key={feature.id} className="form-item-admin" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', background: 'var(--surface)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border)' }}>

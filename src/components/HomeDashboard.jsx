@@ -5,8 +5,9 @@ import { useTimetable } from '../context/TimetableContext';
 import { PERIODS, DAYS } from '../data/timetables';
 import NoticeBoard from './NoticeBoard';
 import NotificationCenter from './NotificationCenter';
-import { SearchIcon, PercentIcon, CalculatorIcon, FileIcon, TrophyIcon, DoorIcon, UsersIcon, UserIcon, ImageIcon, FlameIcon } from './icons';
+import { SearchIcon, PercentIcon, CalculatorIcon, TrophyIcon, DoorIcon, UsersIcon, UserIcon, ImageIcon, FlameIcon } from './icons';
 import { isAdminEmail, canAccessTeamFinder, canAccessEmptyRoom, canAccessFacultyDatabase, canAccessSocietyTracker, canAccessCaseComps, canAccessWaiver, isTimeWarpEnabled } from '../lib/admin';
+import { isExamSeason } from '../lib/academicSeason';
 import { exportScheduleAsImage } from '../utils/exportUtils';
 import { trackTimetableEvent } from '../lib/analytics';
 import OtherSectionsModal from './OtherSectionsModal';
@@ -292,6 +293,32 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
   }, [showWeeklyModal, isEveningPreviewActive, currentDayName, isEveningMode, nextCollegeDayName]);
 
   const renderLiveCard = () => {
+    if (isExamSeason(todayStr)) {
+      const canOpenGpa = featureFlags['gpa'] || isAdmin;
+      return (
+        <div className="home-live-card is-exam-season">
+          <div className="live-topline">
+            <span className="micro-label exam">● EXAM SEASON</span>
+            <span className="exam-window-pill">UNTIL JAN 2</span>
+          </div>
+          <div className="live-subject">End-Sem Exams Underway</div>
+          <div className="live-meta">
+            No regular classes right now. Good luck with your papers — study well, get enough sleep, stay hydrated, and give it your best!
+          </div>
+          {canOpenGpa && (
+            <div className="home-tt-actions-row">
+              <button
+                className="home-tt-btn primary"
+                onClick={() => onNavigate('gpa')}
+              >
+                GPA Calculator 🧮
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+
     if (!hasProfile) {
       return (
         <div className="home-live-card">
@@ -690,7 +717,6 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
     ...(hasSocietyTrackerAccess ? [{ id: 'society-tracker', micro: 'DATABASE', microClass: 'success', title: 'Societies Database', desc: 'Directory of 62+ societies, domains & PoR contacts', Icon: UsersIcon, locked: false }] : []),
     { id: 'case-comps', micro: 'SOON', microClass: 'dim', title: 'Competitions', desc: 'OneStop early access — discover & track top competitions', Icon: FlameIcon, locked: false },
     ...(hasTeamFinderAccess ? [{ id: 'team-finder', micro: 'NEW', microClass: 'success', title: 'Team Finder & Compete Hub', desc: 'Find teammates & post comp openings', Icon: TrophyIcon, locked: false }] : []),
-    { id: 'pyqs', micro: 'SOON', microClass: 'dim', title: 'PYQs & Resources', desc: 'Papers, syllabus, notes', Icon: FileIcon, locked: !featureFlags['pyqs'] && !isAdmin },
     { id: 'waiver', micro: hasWaiverAccess ? 'NEW' : 'SOON', microClass: hasWaiverAccess ? 'success' : 'dim', title: 'Attendance Tool', desc: 'Clear attendance smartly', Icon: PercentIcon, locked: !hasWaiverAccess },
     { id: 'gpa', micro: 'DU', microClass: 'maroon', title: 'GPA Calculator', desc: 'SGPA & CGPA, official schemas', Icon: CalculatorIcon, locked: !featureFlags['gpa'] && !isAdmin },
     { id: 'find-prof', micro: 'SEARCH', microClass: 'success', title: 'Find My Professor', desc: "Who's teaching where, right now", Icon: SearchIcon, locked: !featureFlags['find-prof'] && !isAdmin },
@@ -725,7 +751,7 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
         {renderLiveCard()}
 
         {/* Daily & Tomorrow Timeline Tracker */}
-        {hasProfile && timetable && showTimeline && (
+        {hasProfile && timetable && showTimeline && !isExamSeason(todayStr) && (
           <div className="daily-timeline-section animate-fade-in" style={{ marginBottom: '24px' }}>
             <div className="timeline-header-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

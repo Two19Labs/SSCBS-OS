@@ -305,8 +305,7 @@ export const FEATURE_NAMES = {
   admin: 'Admin Console',
   'faculty-db': 'Faculty Directory',
   contact: 'Contact Us',
-  tools: 'Tools Hub',
-  pyqs: 'PYQs & Resources'
+  tools: 'Tools Hub'
 };
 
 const LOCAL_ANALYTICS_KEY = 'sscbs_analytics_daily_v5';

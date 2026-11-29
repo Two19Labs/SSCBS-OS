@@ -17,10 +17,6 @@ const slides = [
   {
     title: 'Class Schedules',
     description: 'Access your customized course timetables and class slots in one tap.'
-  },
-  {
-    title: 'PYQs & Study Resources',
-    description: 'Instantly download previous years\' question papers, syllabus, and study notes.'
   }
 ];
 
