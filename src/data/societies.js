@@ -534,15 +534,15 @@ export const DEMO_SOCIETIES = [
   // --- 10. Crescendo (Annual Cultural Fest Body) ---
   {
     id: 'crescendo-cultural',
-    tics: [],
+    tics: ["Dr. Onkar Singh", "Dr. Sonika Thakral", "Dr. Mona Verma", "Dr. Madhu Totla"],
     pocs: [
       {
-        "name": "Anushka Singh",
-        "phone": "8796768601"
+        "name": "Kanishk",
+        "phone": "9315835610"
       },
       {
-        "name": "Kumar Pratham",
-        "phone": "7250840770"
+        "name": "Mridul Malik",
+        "phone": "9211522172"
       }
     ],
     name: 'Crescendo – The Annual Flagship Cultural Festival Organizing Body of SSCBS',
