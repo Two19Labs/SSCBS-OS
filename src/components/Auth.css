@@ -694,6 +694,28 @@
   opacity: 0.6;
 }
 
+/* On phones the two credits wrap onto separate lines, leaving the "·" dangling */
+@media (max-width: 480px) {
+  .auth-credit-footer .auth-credit-sep {
+    display: none;
+  }
+
+  .auth-credit-footer .auth-credit-row {
+    flex-direction: column;
+  }
+}
+
+/* Small phones: keep "Sign up with College Google" on one line */
+@media (max-width: 360px) {
+  .google-signin-button,
+  .google-signin-button.google-primary {
+    font-size: 0.84rem;
+    gap: 8px;
+    padding: 12px 10px;
+    white-space: nowrap;
+  }
+}
+
 .auth-credit-footer .heart-icon {
   color: var(--danger);
   display: inline-block;

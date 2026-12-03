@@ -849,10 +849,12 @@
     padding: 12px;
     margin-bottom: 10px;
     display: grid;
-    grid-template-columns: 1fr 34px;
+    /* 3 tracks: credits and grade split the row; grade also spans the 34px action track.
+       (With only "1fr 34px", the grade stepper was crammed into the 34px column and ran off-screen.) */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px;
     grid-template-areas:
-      "subject action"
-      "credits grade";
+      "subject subject action"
+      "credits grade grade";
     gap: 8px 10px;
     align-items: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
@@ -906,11 +908,21 @@
     letter-spacing: 0.04em;
   }
 
+  .cell-credits,
+  .cell-grade {
+    min-width: 0;
+  }
+
   .credits-stepper,
   .grade-stepper {
     width: 100%;
     max-width: 100%;
     height: 36px;
+  }
+
+  .grade-display-badge {
+    min-width: 0;
+    padding: 0 2px;
   }
 
   .table-input-name {

@@ -353,13 +353,19 @@
   flex-direction: column;
   padding: max(16px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
   transform: translateX(-100%);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.15);
+  /* Hidden (and out of the tab order) while closed; the shadow only appears when open
+     so it doesn't bleed onto the left edge of every page */
+  visibility: hidden;
+  box-shadow: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, visibility 0s linear 0.28s;
   overscroll-behavior: contain;
 }
 
 .app-sidebar-mobile.open {
   transform: translateX(0);
+  visibility: visible;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.15);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, visibility 0s;
 }
 
 @media (min-width: 900px) {
@@ -932,14 +938,16 @@
   box-shadow: 0 4px 16px rgba(225, 29, 72, 0.12);
 }
 
+/* Legacy banner rules: the FTB banner reuses this class only for ordering on Home and has
+   its own mobile layout — without the :not() it got an extra 16px inset vs. every other card */
 @media (max-width: 768px) {
-  .recruitment-home-banner {
+  .recruitment-home-banner:not(.ftb-banner-root) {
     flex-direction: column !important;
     align-items: stretch !important;
     padding: 14px 16px !important;
     gap: 14px !important;
   }
-  .recruitment-home-banner button {
+  .recruitment-home-banner:not(.ftb-banner-root) button {
     width: 100% !important;
     justify-content: center;
   }
@@ -1047,3 +1055,27 @@
   transform: translateY(-1px);
 }
 
+
+/* ── Shared square back button (Profile, Contact) ──
+   Previously had no styles at all, so it rendered as the browser's default grey/black-bordered button */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-back:hover {
+  border-color: var(--ink);
+  transform: translateX(-2px);
+}

@@ -3546,3 +3546,44 @@ input:checked + .admin-slider:before {
   font-weight: 800 !important;
 }
 
+
+/* ── Phone layout fixes ──
+   Cards nested 3 deep each kept desktop padding, squeezing content into ~220px,
+   and the prompt action buttons ran ~95px off-screen. */
+@media (max-width: 640px) {
+  .btn-back-admin {
+    white-space: nowrap;
+    padding: 0.45rem 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .schedule-section-card {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .uploader-prompt-section {
+    padding: 14px;
+  }
+
+  .uploader-card {
+    padding: 12px;
+  }
+
+  .prompt-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .prompt-actions {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .prompt-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

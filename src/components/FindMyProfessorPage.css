@@ -5,7 +5,7 @@
   flex-direction: column;
   gap: 20px;
   width: 100%;
-  animation: fadeIn 0.3s ease-in-out forwards;
+  animation: fadeIn 0.3s ease-in-out;
 }
 
 /* Nav Header Back Button */
@@ -1083,7 +1083,7 @@
 
 /* Animations */
 .animate-fade-in {
-  animation: fadeInFrame 0.28s ease-out forwards;
+  animation: fadeInFrame 0.28s ease-out;
 }
 
 @keyframes fadeInFrame {
@@ -1201,6 +1201,62 @@
   /* Weekly table container smooth touch scrolling */
   .spacious-weekly-grid-container {
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* Empty period columns collapsed to ~45px, wrapping headers onto 4 lines */
+  .spacious-weekly-grid th,
+  .spacious-weekly-grid td {
+    min-width: 96px;
+  }
+
+  .spacious-weekly-grid th:first-child,
+  .spacious-weekly-grid td:first-child {
+    min-width: 84px;
+  }
+
+  /* Tabs + export: wrap instead of squeezing into two-line labels */
+  .page-view-tabs {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-bottom: 8px;
+  }
+
+  .view-tabs-left {
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .view-tab-btn {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .btn-export-schedule-img {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Timeline: stack time above the card so the card gets full width */
+  .spacious-timeline-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-row-time {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  .timeline-row-time .time-range-label {
+    margin-top: 0;
+  }
+
+  .timeline-row-card-container {
+    padding-left: 20px;
   }
 }
 

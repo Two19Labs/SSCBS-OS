@@ -8,6 +8,13 @@ import { trackProfessorEvent } from '../lib/analytics';
 import { ImageIcon } from './icons';
 import './FindMyProfessorPage.css';
 
+// Room values usually already read "Room 553"; only prefix bare numbers like "553"
+const formatRoomLabel = (room) => {
+  const r = String(room || '').trim();
+  if (!r || r === '-') return 'TBA';
+  return /^\d/.test(r) ? `Room ${r}` : r;
+};
+
 const ROOM_DISPLAY_MAP = {
   'Hin A / Hin C / Hin D': 'Room 607 / Room 644 / Room 648',
   'room 607 / room 644 / Room 648': 'Room 607 / Room 644 / Room 648',
@@ -719,7 +726,7 @@ export default function FindMyProfessorPage({ onBack }) {
                       <div className="alert-box-status teaching">
                         <div className="alert-badge-row">
                           <span className="badge-live-teaching">Ongoing Class</span>
-                          <span className="room-label-badge">Room <strong className="room-bold">{currentStatus.room}</strong></span>
+                          <span className="room-label-badge"><strong className="room-bold">{formatRoomLabel(currentStatus.room)}</strong></span>
                         </div>
                         <h3 className="alert-subject">{currentStatus.subject}</h3>
                         <p className="alert-description">
@@ -794,7 +801,7 @@ export default function FindMyProfessorPage({ onBack }) {
                         </span>
                         <h5>{nextClass.subject}</h5>
                         <p className="next-class-desc">
-                          {nextClass.course} Sem {nextClass.semester}{nextClass.section} • Room {nextClass.room || 'TBA'}
+                          {nextClass.course} Sem {nextClass.semester}{nextClass.section} • {formatRoomLabel(nextClass.room)}
                         </p>
                       </div>
                     </div>
@@ -891,7 +898,7 @@ export default function FindMyProfessorPage({ onBack }) {
                                     <div className="class-card-top">
                                       <h5>{matchingClasses[0].subject}</h5>
                                       {matchingClasses[0].room && (
-                                        <span className="class-card-room-badge">Room {matchingClasses[0].room}</span>
+                                        <span className="class-card-room-badge">{formatRoomLabel(matchingClasses[0].room)}</span>
                                       )}
                                     </div>
                                     <p className="class-card-subtitle">
@@ -958,7 +965,7 @@ export default function FindMyProfessorPage({ onBack }) {
                                             {matchingClasses.map(s => `${s.course.replace('Bsc Comp Sci', 'B.Sc')}:${s.semester}${s.section}`).join(' & ')}
                                           </span>
                                           {matchingClasses[0].room && (
-                                            <span className="cell-card-room">R:{matchingClasses[0].room}</span>
+                                            <span className="cell-card-room">{formatRoomLabel(matchingClasses[0].room)}</span>
                                           )}
                                         </div>
                                       </div>

@@ -461,7 +461,7 @@ export default function NoticeBoard({ onNavigate, compact = false }) {
               setShowDraftModal(true);
             }}
           >
-            <span className="btn-icon">➕</span> Draft Campus Notice
+            <span className="btn-icon" aria-hidden="true" style={{ fontWeight: 800, fontSize: '1.05em' }}>+</span> Draft Campus Notice
           </button>
         )}
       </div>

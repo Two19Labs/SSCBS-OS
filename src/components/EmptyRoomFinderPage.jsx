@@ -464,7 +464,7 @@ export function EmptyRoomFinderPage({ onBack, headerAction }) {
                           {collegeClosedInfo.cardText}
                         </span>
                       </div>
-                      <div className="vacancy-subtext">
+                      <div className="vacancy-subtext tap-hint">
                         Tap room card to view full daily timeline schedule
                       </div>
                     </div>

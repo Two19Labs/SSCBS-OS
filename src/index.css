@@ -141,6 +141,12 @@ body {
   scrollbar-color: var(--border-strong) transparent;
 }
 
+/* Form controls don't inherit the page font by default, so many buttons/inputs were
+   rendering in Arial instead of Manrope. :where() keeps this at zero specificity. */
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

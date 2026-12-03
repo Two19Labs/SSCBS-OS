@@ -6,6 +6,23 @@
   width: 100%;
 }
 
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+
 .profile-identity-card {
   display: flex;
   align-items: center;
@@ -349,6 +366,18 @@
     text-align: center;
   }
   
+  /* Navigation rows (label + chevron) stay on one line */
+  .profile-row.profile-row-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .profile-row.profile-row-btn .profile-row-value {
+    width: auto;
+    flex-shrink: 0;
+  }
+
   .profile-row.no-chevron {
     flex-direction: row;
     align-items: center;

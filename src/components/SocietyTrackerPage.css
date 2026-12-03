@@ -1411,13 +1411,18 @@
     border-radius: 8px;
   }
 
+  /* The select's value already reads as a sort option; drop the label so neither side gets cut off */
   .st-sort-label {
-    font-size: 0.72rem;
+    display: none;
+  }
+
+  .st-sort-wrapper {
+    flex-shrink: 0;
   }
 
   .st-sort-select {
     font-size: 0.76rem;
-    max-width: 130px;
+    max-width: 140px;
   }
 
   /* Category Pills: Smooth edge swiping */
@@ -1476,10 +1481,15 @@
     gap: 6px;
   }
 
+  /* inline-block (not inline-flex) so long domains end in "…" instead of a hard clip */
   .st-domain-badge {
+    display: inline-block;
     padding: 2px 7px;
     font-size: 0.63rem;
     max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
   }
 
   .st-more-badge {
@@ -1677,10 +1687,32 @@
 
   .st-modal-por-btn {
     width: 100%;
+    max-width: 100%;
     padding: 8px 12px;
     font-size: 0.8rem;
     justify-content: center;
     border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* Long PoR names end in "…" instead of running past the button */
+  .st-modal-por-btn span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .st-modal-por-btn svg {
+    flex-shrink: 0;
+  }
+
+  /* In the dossier the tags have room to wrap; show them in full */
+  .st-modal-badges .st-domain-badge {
+    max-width: 100%;
+  }
+
+  .st-sort-select {
+    max-width: none;
   }
 
   /* Empty State */
