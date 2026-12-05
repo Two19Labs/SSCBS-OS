@@ -13,6 +13,7 @@ export const CATEGORIES = [
   { id: 'debating', label: 'Debating, Media & Lit', icon: '🎙️' },
   { id: 'cultural', label: 'Arts & Culture', icon: '🎭' },
   { id: 'wellness', label: 'Inclusion & Sports', icon: '🤝' },
+  { id: 'governance', label: 'Student Governance', icon: '⚖️' },
 ];
 
 export const DEMO_SOCIETIES = [
@@ -2678,6 +2679,49 @@ export const DEMO_SOCIETIES = [
     linkedinUrl: 'https://www.linkedin.com/company/north-east-cell-sscbs',
     defaultBookmarked: false,
     accentColor: '#f59e0b',
+  },
+
+  // --- 48. Student Council, SSCBS ---
+  {
+    id: 'student-council',
+    tics: [],
+    pocs: [
+      {
+        name: 'Kanishk',
+        phone: '9315835610',
+      },
+      {
+        name: 'Gauri Verma',
+        phone: '9711135791',
+      },
+      {
+        name: 'Karan Raina',
+        phone: '7982047323',
+      },
+      {
+        name: 'Mridul Malik',
+        phone: '9211522172',
+      },
+      {
+        name: 'Lakshya Madhwani',
+        phone: '9329838500',
+      },
+    ],
+    name: 'Student Council, SSCBS',
+    shortName: 'Student Council',
+    category: 'governance',
+    categoryLabel: 'Student Governance',
+    categories: ['governance'],
+    categoryLabels: ['Student Governance'],
+    description: 'Official elected student representative body of Shaheed Sukhdev College of Business Studies.',
+    recruitmentFormUrl: null,
+    deadline: null,
+    statusText: '',
+    officialPageUrl: 'https://sscbs.du.ac.in/student-council/',
+    instagramVideoUrl: 'https://www.instagram.com/studentcouncil.sscbs/',
+    linkedinUrl: 'https://www.linkedin.com/company/sscbs-student-council/',
+    defaultBookmarked: false,
+    accentColor: '#3b82f6',
   },
 ];
 
