@@ -556,7 +556,7 @@ export const DEMO_SOCIETIES = [
     deadline: null,
     statusText: '',
     officialPageUrl: OFFICIAL_COLLEGE_SOCIETIES_URL,
-    instagramVideoUrl: 'https://www.instagram.com/crescendo_sscbs/',
+    instagramVideoUrl: 'https://www.instagram.com/crescendo.sscbs/',
     linkedinUrl: 'https://www.linkedin.com/company/crescendo-sscbs',
     defaultBookmarked: false,
     accentColor: '#ec4899',
