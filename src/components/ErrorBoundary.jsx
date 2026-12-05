@@ -27,9 +27,9 @@ export default class ErrorBoundary extends React.Component {
       /dynamically imported module/i.test(error.message || '') ||
       /failed to fetch/i.test(error.message || '')
     )) {
-      const chunkRetry = window.sessionStorage.getItem('sscbs_chunk_err_reload');
-      if (!chunkRetry) {
-        window.sessionStorage.setItem('sscbs_chunk_err_reload', 'true');
+      const lastRetry = Number(window.sessionStorage.getItem('sscbs_chunk_err_reload_ts') || 0);
+      if (Date.now() - lastRetry > 10000) {
+        window.sessionStorage.setItem('sscbs_chunk_err_reload_ts', String(Date.now()));
         window.location.reload();
       }
     }
@@ -38,8 +38,8 @@ export default class ErrorBoundary extends React.Component {
   handleReset = () => {
     this.setState({ hasError: false, error: null });
     if (typeof window !== 'undefined') {
-      window.sessionStorage.removeItem('sscbs_chunk_err_reload');
-      window.sessionStorage.removeItem('sscbs_chunk_retry');
+      window.sessionStorage.removeItem('sscbs_chunk_err_reload_ts');
+      window.sessionStorage.removeItem('sscbs_chunk_retry_ts');
       window.location.hash = '';
       window.location.reload();
     }

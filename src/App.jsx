@@ -39,17 +39,20 @@ import { useNotificationEngine } from './hooks/useNotificationEngine';
 // Resilient lazy loader helper for Vercel chunk hash updates
 const lazyWithRetry = (componentImport) =>
   lazy(async () => {
-    const pageHasBeenRetried = typeof window !== 'undefined' && window.sessionStorage.getItem('sscbs_chunk_retry');
+    const lastRetry = typeof window !== 'undefined' ? Number(window.sessionStorage.getItem('sscbs_chunk_retry_ts') || 0) : 0;
+    const recentlyRetried = Date.now() - lastRetry < 10000;
     try {
       const component = await componentImport();
       if (typeof window !== 'undefined') {
-        window.sessionStorage.removeItem('sscbs_chunk_retry');
+        window.sessionStorage.removeItem('sscbs_chunk_retry_ts');
       }
       return component;
     } catch (error) {
-      if (!pageHasBeenRetried && typeof window !== 'undefined') {
-        window.sessionStorage.setItem('sscbs_chunk_retry', 'true');
+      if (!recentlyRetried && typeof window !== 'undefined') {
+        window.sessionStorage.setItem('sscbs_chunk_retry_ts', String(Date.now()));
         window.location.reload();
+        // Keep Suspense pending while browser reloads so ErrorBoundary doesn't flash
+        return new Promise(() => {});
       }
       throw error;
     }
