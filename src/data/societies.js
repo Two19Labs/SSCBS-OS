@@ -2684,7 +2684,7 @@ export const DEMO_SOCIETIES = [
   // --- 48. Student Council, SSCBS ---
   {
     id: 'student-council',
-    tics: [],
+    tics: ['Dr. Kumar Bijoy', 'Dr. Neeraj Kumar Sehrawat', 'Mr. Amit Kumar'],
     pocs: [
       {
         name: 'Kanishk',
