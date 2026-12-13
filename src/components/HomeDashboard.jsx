@@ -7,10 +7,13 @@ import NoticeBoard from './NoticeBoard';
 import NotificationCenter from './NotificationCenter';
 import { SearchIcon, PercentIcon, CalculatorIcon, TrophyIcon, DoorIcon, UsersIcon, UserIcon, ImageIcon, FlameIcon } from './icons';
 import { isAdminEmail, canAccessTeamFinder, canAccessEmptyRoom, canAccessFacultyDatabase, canAccessSocietyTracker, canAccessCaseComps, canAccessWaiver, isTimeWarpEnabled } from '../lib/admin';
-import { isExamSeason } from '../lib/academicSeason';
+import { isExamSeason, getAcademicPhase } from '../lib/academicSeason';
+import { useExamDatesheet } from '../hooks/useExamDatesheet';
+import { resolveExamStatus, formatExamDate } from '../lib/examDatesheetUtils';
 import { exportScheduleAsImage } from '../utils/exportUtils';
 import { trackTimetableEvent } from '../lib/analytics';
 import OtherSectionsModal from './OtherSectionsModal';
+import ExamDatesheetModal from './ExamDatesheetModal';
 import FtbBanner from './FtbBanner';
 
 import './HomeDashboard.css';
@@ -53,14 +56,16 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
   const [isSimulated, setIsSimulated] = useState(false);
   const [simulatedDay, setSimulatedDay] = useState('Monday');
   const [simulatedTimeStr, setSimulatedTimeStr] = useState('10:15');
+  const [simulatedDateStr, setSimulatedDateStr] = useState('');
 
-  // Timetable UI states
+  // Timetable & Exam Datesheet UI states
   const [showTimeline, setShowTimeline] = useState(false);
   const [timelineViewDay, setTimelineViewDay] = useState(null); // 'today' | 'tomorrow'
   const [showWeeklyModal, setShowWeeklyModal] = useState(false);
   const [weeklyLayoutMode, setWeeklyLayoutMode] = useState('grid');
   const [activeWeeklyTab, setActiveWeeklyTab] = useState('Monday');
   const [showDebugger, setShowDebugger] = useState(false);
+  const [showExamDatesheetModal, setShowExamDatesheetModal] = useState(false);
 
   // Schedule Export State
   const scheduleExportRef = useRef(null);
@@ -76,6 +81,16 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
   const semester = user?.user_metadata?.semester;
   const section = user?.user_metadata?.section;
   const hasProfile = Boolean(course && semester && section);
+  const hasExamProfile = Boolean(course && semester);
+
+  const {
+    exams: userExams,
+    customization: examCustomization,
+    isCustomized: isExamDatesheetCustomized,
+    isSyncing: isExamDatesheetSyncing,
+    saveCustomization: saveExamDatesheet,
+    resetCustomization: resetExamDatesheet,
+  } = useExamDatesheet(course, semester);
 
   const handleExportStudentSchedule = async () => {
     const targetEl = fullWeeklyGridRef.current || scheduleExportRef.current;
@@ -181,8 +196,12 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
   const activeTimelineDayName = effectiveTimelineTarget === 'tomorrow' ? nextCollegeDayName : currentDayName;
   const displayedTimelineClasses = timetable ? (timetable[activeTimelineDayName] || []) : [];
 
-  // Check holiday
-  const todayStr = time.getFullYear() + '-' + String(time.getMonth() + 1).padStart(2, '0') + '-' + String(time.getDate()).padStart(2, '0');
+  // Check holiday (respect optional admin time-warp date simulation)
+  const realTodayStr = time.getFullYear() + '-' + String(time.getMonth() + 1).padStart(2, '0') + '-' + String(time.getDate()).padStart(2, '0');
+  const todayStr = (canTimeWarp && isSimulated && /^\d{4}-\d{2}-\d{2}$/.test(simulatedDateStr))
+    ? simulatedDateStr
+    : realTodayStr;
+  const academicPhase = getAcademicPhase(todayStr);
   const todayHoliday = holidays?.find(h => h.date === todayStr);
 
   const tomorrowDateObj = new Date(time);
@@ -292,18 +311,25 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
     }
   }, [showWeeklyModal, isEveningPreviewActive, currentDayName, isEveningMode, nextCollegeDayName]);
 
+  // Auto-close datesheet modal if date crosses out of exam period (e.g., Dec 29+)
+  useEffect(() => {
+    if (academicPhase !== 'exam' && showExamDatesheetModal) {
+      setShowExamDatesheetModal(false);
+    }
+  }, [academicPhase, showExamDatesheetModal]);
+
   const renderLiveCard = () => {
-    if (isExamSeason(todayStr)) {
+    if (academicPhase === 'break') {
       const canOpenGpa = featureFlags['gpa'] || isAdmin;
       return (
         <div className="home-live-card is-exam-season">
           <div className="live-topline">
-            <span className="micro-label exam">● EXAM SEASON</span>
-            <span className="exam-window-pill">UNTIL JAN 2</span>
+            <span className="micro-label dim">● SEMESTER BREAK</span>
+            <span className="exam-window-pill">NEXT SEM SOON</span>
           </div>
-          <div className="live-subject">End-Sem Exams Underway</div>
+          <div className="live-subject">Next semester is yet to start</div>
           <div className="live-meta">
-            No regular classes right now. Good luck with your papers — study well, get enough sleep, stay hydrated, and give it your best!
+            Dec 2026 end-semester exams have concluded. The upcoming semester timetable and schedule will be set up here soon.
           </div>
           {canOpenGpa && (
             <div className="home-tt-actions-row">
@@ -315,6 +341,171 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
               </button>
             </div>
           )}
+        </div>
+      );
+    }
+
+    if (academicPhase === 'exam') {
+      const canOpenGpa = featureFlags['gpa'] || isAdmin;
+      const openDatesheetModal = () => {
+        trackTimetableEvent('open_exam_datesheet_modal', { course, semester });
+        setShowExamDatesheetModal(true);
+      };
+
+      if (!hasExamProfile) {
+        return (
+          <div className="home-live-card is-exam-season">
+            <div className="live-topline">
+              <span className="micro-label exam">● EXAM SEASON · SETUP NEEDED</span>
+              <span className="exam-window-pill">UNTIL DEC 28</span>
+            </div>
+            <div className="live-subject">Set your course &amp; semester</div>
+            <div className="live-meta">
+              Save your course and semester in profile settings to load your Dec 2026 exam datesheet and track your next paper automatically.
+            </div>
+            <div className="home-tt-actions-row">
+              <button className="btn-ink" onClick={onOpenProfile}>
+                Set up profile
+              </button>
+              <button className="home-tt-btn primary" onClick={openDatesheetModal}>
+                Open Datesheet 📅
+              </button>
+              {canOpenGpa && (
+                <button className="home-tt-btn" onClick={() => onNavigate('gpa')}>
+                  GPA Calculator 🧮
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      const examStatus = resolveExamStatus(userExams, todayStr, currentMinutes, time.getSeconds());
+      const renderExamActions = () => (
+        <div className="home-tt-actions-row">
+          <button
+            className="home-tt-btn primary"
+            onClick={openDatesheetModal}
+          >
+            <span>Open Full Datesheet 📅</span>
+            {examStatus.overlapCount > 0 && !isExamDatesheetCustomized && (
+              <span className="exam-btn-tag">Trim electives</span>
+            )}
+            {isExamDatesheetCustomized && (
+              <span className="exam-btn-tag">Customized</span>
+            )}
+          </button>
+          {canOpenGpa && (
+            <button
+              className="home-tt-btn"
+              onClick={() => onNavigate('gpa')}
+            >
+              GPA Calculator 🧮
+            </button>
+          )}
+        </div>
+      );
+
+      if (examStatus.state === 'live' && examStatus.liveSlot) {
+        const slot = examStatus.liveSlot;
+        const primary = slot.exams[0];
+        const extraCount = slot.exams.length - 1;
+        return (
+          <div className="home-live-card is-exam-season">
+            <div className="live-topline">
+              <span className="micro-label exam">● EXAM IN PROGRESS · {examStatus.liveRemainingLabel}</span>
+              <span className="exam-window-pill">{slot.startLabel} – {slot.endLabel}</span>
+            </div>
+            <div className="live-subject">
+              {primary.subject}
+              {extraCount > 0 ? ` (+${extraCount} option${extraCount > 1 ? 's' : ''})` : ''}
+            </div>
+            <div className="live-meta">
+              {[
+                primary.paperType,
+                primary.upc ? `UPC ${primary.upc}` : null,
+                `${examStatus.remainingCount} paper${examStatus.remainingCount === 1 ? '' : 's'} remaining`,
+              ].filter(Boolean).join(' · ')}
+            </div>
+            <div className="live-progress">
+              <div className="live-progress-fill" style={{ width: `${examStatus.liveProgress}%` }} />
+            </div>
+            {examStatus.nextSlot && (
+              <div className="live-next-row">
+                <span className="live-next-label">
+                  Next — {examStatus.nextSlot.exams[0].subject}
+                  {examStatus.nextSlot.exams.length > 1 ? ` (+${examStatus.nextSlot.exams.length - 1} more)` : ''}
+                </span>
+                <span className="live-next-time">
+                  {formatExamDate(examStatus.nextSlot.date).short} · {examStatus.nextSlot.startLabel}
+                </span>
+              </div>
+            )}
+            {renderExamActions()}
+          </div>
+        );
+      }
+
+      if ((examStatus.state === 'today' || examStatus.state === 'upcoming') && examStatus.nextSlot) {
+        const slot = examStatus.nextSlot;
+        const primary = slot.exams[0];
+        const extraCount = slot.exams.length - 1;
+        const fmt = formatExamDate(slot.date);
+        const topLabel = examStatus.state === 'today'
+          ? `● EXAM TODAY · ${examStatus.countdownLabel}`
+          : `● NEXT EXAM${examStatus.countdownLabel ? ` · ${examStatus.countdownLabel}` : ''}`;
+
+        return (
+          <div className="home-live-card is-exam-season">
+            <div className="live-topline">
+              <span className="micro-label exam">{topLabel}</span>
+              <span className="exam-window-pill">{fmt.short.toUpperCase()} · {slot.startLabel}</span>
+            </div>
+            <div className="live-subject">
+              {extraCount > 0 ? `${primary.subject} (+${extraCount} more)` : primary.subject}
+            </div>
+            <div className="live-meta">
+              {extraCount > 0
+                ? `${slot.exams.length} elective options share this ${slot.startLabel} slot — open datesheet to remove extras you didn't opt for.`
+                : [
+                    primary.paperType,
+                    primary.upc ? `UPC ${primary.upc}` : null,
+                    `Starts ${slot.startLabel}`,
+                    `${examStatus.completedCount}/${examStatus.totalCount} done`,
+                  ].filter(Boolean).join(' · ')}
+            </div>
+            {renderExamActions()}
+          </div>
+        );
+      }
+
+      if (examStatus.state === 'all_done') {
+        return (
+          <div className="home-live-card is-exam-season">
+            <div className="live-topline">
+              <span className="micro-label success">● EXAMS COMPLETE</span>
+              <span className="exam-window-pill">DEC 2026</span>
+            </div>
+            <div className="live-subject">All scheduled exams completed!</div>
+            <div className="live-meta">
+              All {examStatus.totalCount} paper{examStatus.totalCount === 1 ? '' : 's'} on your datesheet are done. Need to add a repeat or backlog paper? Edit your datesheet below.
+            </div>
+            {renderExamActions()}
+          </div>
+        );
+      }
+
+      return (
+        <div className="home-live-card is-exam-season">
+          <div className="live-topline">
+            <span className="micro-label exam">● MY DATESHEET</span>
+            <span className="exam-window-pill">DEC 2026</span>
+          </div>
+          <div className="live-subject">No exams scheduled</div>
+          <div className="live-meta">
+            Open your datesheet to add exams for any date or restore your default {course} Sem {semester} schedule.
+          </div>
+          {renderExamActions()}
         </div>
       );
     }
@@ -861,6 +1052,15 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
                 {isSimulated && (
                   <div className="debugger-controls-row">
                     <div className="control-item">
+                      <label htmlFor="simDate">Simulated Date (optional)</label>
+                      <input
+                        type="date"
+                        id="simDate"
+                        value={simulatedDateStr}
+                        onChange={(e) => setSimulatedDateStr(e.target.value)}
+                      />
+                    </div>
+                    <div className="control-item">
                       <label htmlFor="simDay">Simulated Day</label>
                       <select
                         id="simDay"
@@ -1292,6 +1492,23 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
         initialSemester={semester || '1'}
         initialSection={section || 'A'}
       />
+
+      {/* Customizable Exam Datesheet Modal (only active while exams are underway, <= Dec 28) */}
+      {academicPhase === 'exam' && (
+        <ExamDatesheetModal
+          isOpen={showExamDatesheetModal}
+          onClose={() => setShowExamDatesheetModal(false)}
+          course={course}
+          semester={semester}
+          customization={examCustomization}
+          todayStr={todayStr}
+          currentMinutes={currentMinutes}
+          onSave={saveExamDatesheet}
+          onReset={resetExamDatesheet}
+          onOpenProfile={onOpenProfile}
+          isSyncing={isExamDatesheetSyncing}
+        />
+      )}
     </div>
   );
 }

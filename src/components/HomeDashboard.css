@@ -188,6 +188,23 @@
   white-space: nowrap;
 }
 
+.exam-btn-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+}
+
+.home-tt-btn.primary:hover .exam-btn-tag {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+
 .live-topline {
   display: flex;
   align-items: center;
@@ -392,7 +409,7 @@
 
 .home-tt-btn.primary:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 

@@ -3,7 +3,14 @@ import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { useTimetable } from '../context/TimetableContext';
 import { supabase, hasValidCredentials } from '../lib/supabaseClient';
-import { isExamSeason } from '../lib/academicSeason';
+import { isExamSeason, getAcademicPhase } from '../lib/academicSeason';
+import { readLocalExamStore } from './useExamDatesheet';
+import {
+  getProgramKey,
+  buildEffectiveExams,
+  groupExamsBySlot,
+  formatDurationCompact,
+} from '../lib/examDatesheetUtils';
 import timetablesData from '../data/timetables.json';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -18,6 +25,13 @@ const PERIOD_TIME_MAP = {
   6: { start: '15:00', end: '16:00', startLabel: '3:00 PM' },
   7: { start: '16:00', end: '17:00', startLabel: '4:00 PM' },
 };
+
+function getNextDateStr(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + 1));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
 
 function parseTimeToMinutes(timeStr) {
   if (!timeStr || !timeStr.includes(':')) return 0;
@@ -152,6 +166,66 @@ export function useNotificationEngine() {
             }
           }
         });
+      }
+
+      // ── [#1b] Exam Datesheet Reminders (Night-before 8 PM & Morning 2h-before, only when phase === 'exam') ──
+      if (course && semester && getAcademicPhase(todayDateStr) === 'exam') {
+        try {
+          const examStore = readLocalExamStore(user?.id);
+          const programKey = getProgramKey(course, semester);
+          const customization = examStore?.byProgram?.[programKey] || null;
+          const userExams = buildEffectiveExams(course, semester, customization);
+          const slots = groupExamsBySlot(userExams);
+          const tomorrowDateStr = getNextDateStr(todayDateStr);
+
+          slots.forEach((slot) => {
+            const firstExam = slot.exams[0];
+            if (!firstExam) return;
+            const slotSummary = slot.exams.length === 1
+              ? `${firstExam.subject}${firstExam.upc ? ` (${firstExam.upc})` : ''}`
+              : `${firstExam.subject} (+${slot.exams.length - 1} more options)`;
+
+            // 1. Night-before reminder at/after 8:00 PM IST
+            if (slot.date === tomorrowDateStr && currentMinutes >= 20 * 60) {
+              const alertKey = `exam_eve_${todayDateStr}_${slot.key}_${slot.exams.length}`;
+              if (!firedAlertsRef.current.has(alertKey)) {
+                markAlertFired(alertKey);
+                addNotification({
+                  id: alertKey,
+                  type: 'class',
+                  category: 'Exam Datesheet',
+                  title: `📝 Exam Tomorrow (${slot.startLabel})`,
+                  body: slot.exams.length === 1
+                    ? `${slotSummary} starts tomorrow at ${slot.startLabel}. Good luck!`
+                    : `${slot.exams.length} elective options listed tomorrow at ${slot.startLabel} — trim extras in Datesheet.`,
+                });
+              }
+            }
+
+            // 2. Exam-day morning alert (<= 120 mins before start)
+            if (slot.date === todayDateStr) {
+              const startMin = parseTimeToMinutes(slot.startTime);
+              const diffMins = startMin - currentMinutes;
+              if (diffMins >= -5 && diffMins <= 120) {
+                const alertKey = `exam_2h_${todayDateStr}_${slot.key}`;
+                if (!firedAlertsRef.current.has(alertKey)) {
+                  markAlertFired(alertKey);
+                  addNotification({
+                    id: alertKey,
+                    type: 'class',
+                    category: 'Exam Datesheet',
+                    title: diffMins <= 10
+                      ? `⏰ Exam Starting NOW (${slot.startLabel})`
+                      : `⏰ Exam in ${formatDurationCompact(diffMins)}`,
+                    body: `${slotSummary} begins at ${slot.startLabel}. Carry your Admit Card & College ID!`,
+                  });
+                }
+              }
+            }
+          });
+        } catch (examErr) {
+          console.warn('Exam reminder check warning:', examErr);
+        }
       }
 
       // ── [#15] Notice Event Reminders (15 Minutes Before Event Start) ──
