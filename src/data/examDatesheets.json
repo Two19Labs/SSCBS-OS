@@ -4,134 +4,1063 @@
   "courses": {
     "BMS": {
       "1": [
-        { "id": "bms-1-2922061101", "subject": "Fundamentals of Management", "date": "2026-12-07", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922061101" },
-        { "id": "bms-1-2922061102", "subject": "Statistics for Business Decisions", "date": "2026-12-11", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922061102" },
-        { "id": "bms-1-2922061103", "subject": "Financial Accounting and Analysis", "date": "2026-12-14", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922061103" },
-        { "id": "bms-1-6967000002", "subject": "Constitutional Values and Fundamental Duties", "date": "2026-12-21", "startTime": "09:30", "endTime": "10:30", "paperType": "VAC", "upc": "6967000002", "isElective": true, "note": "1 hr regular VAC · Remove if Fit India" },
-        { "id": "bms-1-6967000003", "subject": "Culture and Communication", "date": "2026-12-21", "startTime": "09:30", "endTime": "10:30", "paperType": "VAC", "upc": "6967000003", "isElective": true, "note": "1 hr regular VAC" },
-        { "id": "bms-1-6904000001", "subject": "Entrepreneurship Essentials - 1", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000001", "isElective": true },
-        { "id": "bms-1-6914000001", "subject": "Python and Data Fundamentals", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000001", "isElective": true },
-        { "id": "bms-1-2414001002", "subject": "Basic Personal Taxation", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "2414001002", "isElective": true },
-        { "id": "bms-1-2181001001", "subject": "Environmental Science: Theory into Practice - I", "date": "2026-12-26", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2181001001" }
+        {
+          "id": "bms-1-2922061101",
+          "subject": "Fundamentals of Management",
+          "date": "2026-12-07",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922061101"
+        },
+        {
+          "id": "bms-1-2922061102",
+          "subject": "Statistics for Business Decisions",
+          "date": "2026-12-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922061102"
+        },
+        {
+          "id": "bms-1-2922061103",
+          "subject": "Financial Accounting and Analysis",
+          "date": "2026-12-14",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922061103"
+        },
+        {
+          "id": "bms-1-6967000002",
+          "subject": "Constitutional Values and Fundamental Duties",
+          "date": "2026-12-21",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "VAC",
+          "upc": "6967000002",
+          "isElective": true,
+          "note": "1 hr regular VAC · Remove if Fit India"
+        },
+        {
+          "id": "bms-1-6967000003",
+          "subject": "Culture and Communication",
+          "date": "2026-12-21",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "VAC",
+          "upc": "6967000003",
+          "isElective": true,
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "bms-1-6904000001",
+          "subject": "Entrepreneurship Essentials - 1",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000001",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "bms-1-6914000001",
+          "subject": "Python and Data Fundamentals",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000001",
+          "isElective": true
+        },
+        {
+          "id": "bms-1-2414001002",
+          "subject": "Basic Personal Taxation",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "2414001002",
+          "isElective": true
+        },
+        {
+          "id": "bms-1-2181001001",
+          "subject": "Environmental Science: Theory into Practice - I",
+          "date": "2026-12-26",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "AEC",
+          "upc": "2181001001",
+          "note": "1 hr regular AEC (Part A · 30 marks; 2022–23 repeaters 1h 45m)"
+        }
       ],
       "3": [
-        { "id": "bms-3-2922062301", "subject": "Introduction to Business Analytics", "date": "2026-12-08", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922062301" },
-        { "id": "bms-3-2922062302", "subject": "Macroeconomics", "date": "2026-12-10", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922062302" },
-        { "id": "bms-3-2922062303", "subject": "Organisational Behaviour", "date": "2026-12-15", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922062303" },
-        { "id": "bms-3-2923062003", "subject": "E-Commerce", "date": "2026-12-18", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923062003", "isElective": true, "note": "Optional DSE (remove if taking GE instead)" },
-        { "id": "bms-3-2923062005", "subject": "Project Appraisal, Financing and Control", "date": "2026-12-18", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923062005", "isElective": true, "note": "Optional DSE (remove if taking GE instead)" },
-        { "id": "bms-3-6967000016", "subject": "Social and Emotional Learning", "date": "2026-12-21", "startTime": "14:30", "endTime": "15:30", "paperType": "VAC", "upc": "6967000016", "isElective": true, "note": "1 hr regular VAC" },
-        { "id": "bms-3-6967000019", "subject": "The Art of Being Happy", "date": "2026-12-21", "startTime": "14:30", "endTime": "15:30", "paperType": "VAC", "upc": "6967000019", "isElective": true, "note": "1 hr regular VAC" },
-        { "id": "bms-3-6904000003", "subject": "Creativity and Innovation", "date": "2026-12-22", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000003", "isElective": true },
-        { "id": "bms-3-2181002001", "subject": "Environmental Science: Theory into Practice - II", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2181002001", "isElective": true },
-        { "id": "bms-3-2051002001", "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002001", "isElective": true },
-        { "id": "bms-3-2051002002", "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002002", "isElective": true },
-        { "id": "bms-3-2051002003", "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002003", "isElective": true },
-        { "id": "bms-3-2051002004", "subject": "Hindi D (For Foreign Students Only)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002004", "isElective": true },
-        { "id": "bms-3-2081002017", "subject": "Journalistic Writing in Tamil", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002017", "isElective": true }
+        {
+          "id": "bms-3-2922062301",
+          "subject": "Introduction to Business Analytics",
+          "date": "2026-12-08",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922062301"
+        },
+        {
+          "id": "bms-3-2922062302",
+          "subject": "Macroeconomics",
+          "date": "2026-12-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922062302"
+        },
+        {
+          "id": "bms-3-2922062303",
+          "subject": "Organisational Behaviour",
+          "date": "2026-12-15",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922062303"
+        },
+        {
+          "id": "bms-3-2923062003",
+          "subject": "E-Commerce",
+          "date": "2026-12-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923062003",
+          "isElective": true,
+          "note": "Optional DSE (remove if taking GE instead)"
+        },
+        {
+          "id": "bms-3-2923062005",
+          "subject": "Project Appraisal, Financing and Control",
+          "date": "2026-12-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923062005",
+          "isElective": true,
+          "note": "Optional DSE (remove if taking GE instead)"
+        },
+        {
+          "id": "bms-3-6967000016",
+          "subject": "Social and Emotional Learning",
+          "date": "2026-12-21",
+          "startTime": "14:30",
+          "endTime": "15:30",
+          "paperType": "VAC",
+          "upc": "6967000016",
+          "isElective": true,
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "bms-3-6967000019",
+          "subject": "The Art of Being Happy",
+          "date": "2026-12-21",
+          "startTime": "14:30",
+          "endTime": "15:30",
+          "paperType": "VAC",
+          "upc": "6967000019",
+          "isElective": true,
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "bms-3-6904000003",
+          "subject": "Creativity and Innovation",
+          "date": "2026-12-22",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000003",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "bms-3-2181002001",
+          "subject": "Environmental Science: Theory into Practice - II",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "AEC",
+          "upc": "2181002001",
+          "isElective": true,
+          "note": "1 hr regular AEC (Part A · 30 marks; 2022 repeaters 1h 45m)"
+        },
+        {
+          "id": "bms-3-2051002001",
+          "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002001",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "bms-3-2051002002",
+          "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002002",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "bms-3-2051002003",
+          "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002003",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "bms-3-2051002004",
+          "subject": "Hindi D (For Foreign Students Only)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002004",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "bms-3-2081002017",
+          "subject": "Journalistic Writing in Tamil",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002017",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        }
       ],
       "5": [
-        { "id": "bms-5-2922063501", "subject": "Business Ethics and Governance", "date": "2026-12-04", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922063501" },
-        { "id": "bms-5-2922063502", "subject": "Legal Aspects of Business", "date": "2026-12-09", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922063502" },
-        { "id": "bms-5-2922063503", "subject": "New Age Marketing", "date": "2026-12-12", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922063503" },
-        { "id": "bms-5-2923060028", "subject": "Security Analysis and Portfolio Management", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923060028", "isElective": true },
-        { "id": "bms-5-2923062002", "subject": "Marketing of Services", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923062002", "isElective": true },
-        { "id": "bms-5-2923062023", "subject": "Consumer Behaviour", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923062023", "isElective": true },
-        { "id": "bms-5-2923060029", "subject": "Digital Finance", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923060029", "isElective": true },
-        { "id": "bms-5-6904000006", "subject": "Startup Operations and Futureproofing", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000006", "isElective": true },
-        { "id": "bms-5-6914000005", "subject": "Financial Analytics", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000005", "isElective": true }
+        {
+          "id": "bms-5-2922063501",
+          "subject": "Business Ethics and Governance",
+          "date": "2026-12-04",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922063501"
+        },
+        {
+          "id": "bms-5-2922063502",
+          "subject": "Legal Aspects of Business",
+          "date": "2026-12-09",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922063502"
+        },
+        {
+          "id": "bms-5-2922063503",
+          "subject": "New Age Marketing",
+          "date": "2026-12-12",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922063503"
+        },
+        {
+          "id": "bms-5-2923060028",
+          "subject": "Security Analysis and Portfolio Management",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923060028",
+          "isElective": true
+        },
+        {
+          "id": "bms-5-2923062002",
+          "subject": "Marketing of Services",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923062002",
+          "isElective": true
+        },
+        {
+          "id": "bms-5-2923062023",
+          "subject": "Consumer Behaviour",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923062023",
+          "isElective": true
+        },
+        {
+          "id": "bms-5-2923060029",
+          "subject": "Digital Finance",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923060029",
+          "isElective": true
+        },
+        {
+          "id": "bms-5-6904000006",
+          "subject": "Startup Operations and Futureproofing",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000006",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "bms-5-6914000005",
+          "subject": "Financial Analytics",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000005",
+          "isElective": true
+        }
       ],
       "7": [
-        { "id": "bms-7-2923062002", "subject": "Marketing of Services", "date": "2026-12-07", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2923062002" },
-        { "id": "bms-7-2923060047", "subject": "Research Methodology [BMS]", "date": "2026-12-14", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2923060047" },
-        { "id": "bms-7-6904000005-19", "subject": "Marketing and Sales for Entrepreneurs", "date": "2026-12-19", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000005", "isElective": true, "note": "Sem 7 GE Slot 1" },
-        { "id": "bms-7-6914000009", "subject": "Social Media Analytics", "date": "2026-12-19", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000009", "isElective": true, "note": "Sem 7 GE Slot 1" },
-        { "id": "bms-7-2274002005", "subject": "Money and Banking", "date": "2026-12-19", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "2274002005", "isElective": true, "note": "Sem 7 GE Slot 1" },
-        { "id": "bms-7-6914000006", "subject": "Marketing Analytics", "date": "2026-12-26", "startTime": "14:30", "endTime": "17:30", "paperType": "GE", "upc": "6914000006", "isElective": true, "note": "Sem 7 GE Slot 2" },
-        { "id": "bms-7-6904000005-26", "subject": "Marketing and Sales for Entrepreneurs", "date": "2026-12-26", "startTime": "14:30", "endTime": "17:30", "paperType": "GE", "upc": "6904000005", "isElective": true, "note": "Sem 7 GE Slot 2" }
+        {
+          "id": "bms-7-2923062002",
+          "subject": "Marketing of Services",
+          "date": "2026-12-07",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2923062002"
+        },
+        {
+          "id": "bms-7-2923060047",
+          "subject": "Research Methodology [BMS]",
+          "date": "2026-12-14",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2923060047"
+        },
+        {
+          "id": "bms-7-6904000005-19",
+          "subject": "Marketing and Sales for Entrepreneurs",
+          "date": "2026-12-19",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000005",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 1 · 2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "bms-7-6914000009",
+          "subject": "Social Media Analytics",
+          "date": "2026-12-19",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000009",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 1"
+        },
+        {
+          "id": "bms-7-2274002005",
+          "subject": "Money and Banking",
+          "date": "2026-12-19",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "2274002005",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 1"
+        },
+        {
+          "id": "bms-7-6914000006",
+          "subject": "Marketing Analytics",
+          "date": "2026-12-26",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "GE",
+          "upc": "6914000006",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 2"
+        },
+        {
+          "id": "bms-7-6904000005-26",
+          "subject": "Marketing and Sales for Entrepreneurs",
+          "date": "2026-12-26",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "GE",
+          "upc": "6904000005",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 2 · 2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        }
       ]
     },
     "BBA FIA": {
       "1": [
-        { "id": "fia-1-2922071101", "subject": "Financial Accounting and Analysis", "date": "2026-12-07", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922071101" },
-        { "id": "fia-1-2922071102", "subject": "Microeconomics", "date": "2026-12-11", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922071102" },
-        { "id": "fia-1-2922071103", "subject": "Statistics for Business Decisions", "date": "2026-12-14", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922071103" },
-        { "id": "fia-1-6967000002", "subject": "Constitutional Values and Fundamental Duties", "date": "2026-12-21", "startTime": "09:30", "endTime": "10:30", "paperType": "VAC", "upc": "6967000002", "isElective": true, "note": "1 hr regular VAC · Remove if Fit India" },
-        { "id": "fia-1-6904000001", "subject": "Entrepreneurship Essentials - 1", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000001", "isElective": true },
-        { "id": "fia-1-6914000001", "subject": "Python and Data Fundamentals", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000001", "isElective": true },
-        { "id": "fia-1-2181001001", "subject": "Environmental Science: Theory into Practice - I", "date": "2026-12-26", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2181001001" }
+        {
+          "id": "fia-1-2922071101",
+          "subject": "Financial Accounting and Analysis",
+          "date": "2026-12-07",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922071101"
+        },
+        {
+          "id": "fia-1-2922071102",
+          "subject": "Microeconomics",
+          "date": "2026-12-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922071102"
+        },
+        {
+          "id": "fia-1-2922071103",
+          "subject": "Statistics for Business Decisions",
+          "date": "2026-12-14",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922071103"
+        },
+        {
+          "id": "fia-1-6967000002",
+          "subject": "Constitutional Values and Fundamental Duties",
+          "date": "2026-12-21",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "VAC",
+          "upc": "6967000002",
+          "isElective": true,
+          "note": "1 hr regular VAC · Remove if Fit India"
+        },
+        {
+          "id": "fia-1-6904000001",
+          "subject": "Entrepreneurship Essentials - 1",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000001",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "fia-1-6914000001",
+          "subject": "Python and Data Fundamentals",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000001",
+          "isElective": true
+        },
+        {
+          "id": "fia-1-2181001001",
+          "subject": "Environmental Science: Theory into Practice - I",
+          "date": "2026-12-26",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "AEC",
+          "upc": "2181001001",
+          "note": "1 hr regular AEC (Part A · 30 marks; 2022–23 repeaters 1h 45m)"
+        }
       ],
       "3": [
-        { "id": "fia-3-2922072301", "subject": "Corporate Finance", "date": "2026-12-08", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922072301" },
-        { "id": "fia-3-2922072302", "subject": "Financial Markets & Institutions", "date": "2026-12-10", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922072302" },
-        { "id": "fia-3-2922072303", "subject": "Corporate Law", "date": "2026-12-15", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922072303" },
-        { "id": "fia-3-2923072002", "subject": "Digital Finance", "date": "2026-12-18", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923072002", "isElective": true, "note": "Optional DSE (remove if taking GE instead)" },
-        { "id": "fia-3-2923072001", "subject": "Project Appraisal and Financing", "date": "2026-12-18", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923072001", "isElective": true, "note": "Optional DSE (remove if taking GE instead)" },
-        { "id": "fia-3-6967000016", "subject": "Social and Emotional Learning", "date": "2026-12-21", "startTime": "14:30", "endTime": "15:30", "paperType": "VAC", "upc": "6967000016", "isElective": true, "note": "1 hr regular VAC" },
-        { "id": "fia-3-6967000019", "subject": "The Art of Being Happy", "date": "2026-12-21", "startTime": "14:30", "endTime": "15:30", "paperType": "VAC", "upc": "6967000019", "isElective": true, "note": "1 hr regular VAC" },
-        { "id": "fia-3-6904000003", "subject": "Creativity and Innovation", "date": "2026-12-22", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000003", "isElective": true },
-        { "id": "fia-3-2051002001", "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002001", "isElective": true },
-        { "id": "fia-3-2051002002", "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002002", "isElective": true },
-        { "id": "fia-3-2051002003", "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002003", "isElective": true },
-        { "id": "fia-3-2051002004", "subject": "Hindi D (For Foreign Students Only)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002004", "isElective": true },
-        { "id": "fia-3-2081002047", "subject": "Intermediate Tamil (-B)", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002047", "isElective": true },
-        { "id": "fia-3-2081002002", "subject": "Journalistic Writing in Bengali (-A)", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002002", "isElective": true },
-        { "id": "fia-3-2081002017", "subject": "Journalistic Writing in Tamil (-A)", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002017", "isElective": true }
+        {
+          "id": "fia-3-2922072301",
+          "subject": "Corporate Finance",
+          "date": "2026-12-08",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922072301"
+        },
+        {
+          "id": "fia-3-2922072302",
+          "subject": "Financial Markets & Institutions",
+          "date": "2026-12-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922072302"
+        },
+        {
+          "id": "fia-3-2922072303",
+          "subject": "Corporate Law",
+          "date": "2026-12-15",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922072303"
+        },
+        {
+          "id": "fia-3-2923072002",
+          "subject": "Digital Finance",
+          "date": "2026-12-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923072002",
+          "isElective": true,
+          "note": "Optional DSE (remove if taking GE instead)"
+        },
+        {
+          "id": "fia-3-2923072001",
+          "subject": "Project Appraisal and Financing",
+          "date": "2026-12-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923072001",
+          "isElective": true,
+          "note": "Optional DSE (remove if taking GE instead)"
+        },
+        {
+          "id": "fia-3-6967000016",
+          "subject": "Social and Emotional Learning",
+          "date": "2026-12-21",
+          "startTime": "14:30",
+          "endTime": "15:30",
+          "paperType": "VAC",
+          "upc": "6967000016",
+          "isElective": true,
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "fia-3-6967000019",
+          "subject": "The Art of Being Happy",
+          "date": "2026-12-21",
+          "startTime": "14:30",
+          "endTime": "15:30",
+          "paperType": "VAC",
+          "upc": "6967000019",
+          "isElective": true,
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "fia-3-6904000003",
+          "subject": "Creativity and Innovation",
+          "date": "2026-12-22",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000003",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "fia-3-2051002001",
+          "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002001",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2051002002",
+          "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002002",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2051002003",
+          "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002003",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2051002004",
+          "subject": "Hindi D (For Foreign Students Only)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002004",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2081002047",
+          "subject": "Intermediate Tamil (-B)",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002047",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2081002002",
+          "subject": "Journalistic Writing in Bengali (-A)",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002002",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "fia-3-2081002017",
+          "subject": "Journalistic Writing in Tamil (-A)",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002017",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        }
       ],
       "5": [
-        { "id": "fia-5-2922073501", "subject": "Financial Derivatives", "date": "2026-12-04", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922073501" },
-        { "id": "fia-5-2922073502", "subject": "Corporate Restructuring", "date": "2026-12-09", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922073502" },
-        { "id": "fia-5-2922073503", "subject": "Business Environment and Policy", "date": "2026-12-12", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2922073503" },
-        { "id": "fia-5-2923070011", "subject": "Insurance Management", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923070011", "isElective": true },
-        { "id": "fia-5-2923070010", "subject": "Management of Financial Institutions", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923070010", "isElective": true },
-        { "id": "fia-5-2923070009", "subject": "Microfinance", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2923070009", "isElective": true },
-        { "id": "fia-5-6904000006", "subject": "Startup Operations and Futureproofing", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000006", "isElective": true },
-        { "id": "fia-5-6914000005", "subject": "Financial Analytics", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000005", "isElective": true }
+        {
+          "id": "fia-5-2922073501",
+          "subject": "Financial Derivatives",
+          "date": "2026-12-04",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922073501"
+        },
+        {
+          "id": "fia-5-2922073502",
+          "subject": "Corporate Restructuring",
+          "date": "2026-12-09",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922073502"
+        },
+        {
+          "id": "fia-5-2922073503",
+          "subject": "Business Environment and Policy",
+          "date": "2026-12-12",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2922073503"
+        },
+        {
+          "id": "fia-5-2923070011",
+          "subject": "Insurance Management",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923070011",
+          "isElective": true
+        },
+        {
+          "id": "fia-5-2923070010",
+          "subject": "Management of Financial Institutions",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923070010",
+          "isElective": true
+        },
+        {
+          "id": "fia-5-2923070009",
+          "subject": "Microfinance",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2923070009",
+          "isElective": true
+        },
+        {
+          "id": "fia-5-6904000006",
+          "subject": "Startup Operations and Futureproofing",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000006",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "fia-5-6914000005",
+          "subject": "Financial Analytics",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000005",
+          "isElective": true
+        }
       ],
       "7": [
-        { "id": "fia-7-2923070017", "subject": "Infrastructure Finance", "date": "2026-12-07", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2923070017" },
-        { "id": "fia-7-2923070015", "subject": "Research Methodology [FIA]", "date": "2026-12-14", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2923070015" },
-        { "id": "fia-7-6914000006", "subject": "Marketing Analytics", "date": "2026-12-19", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000006", "isElective": true, "note": "Sem 7 GE Slot 1" },
-        { "id": "fia-7-6914000009", "subject": "Social Media Analytics", "date": "2026-12-26", "startTime": "14:30", "endTime": "17:30", "paperType": "GE", "upc": "6914000009", "isElective": true, "note": "Sem 7 GE Slot 2" }
+        {
+          "id": "fia-7-2923070017",
+          "subject": "Infrastructure Finance",
+          "date": "2026-12-07",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2923070017"
+        },
+        {
+          "id": "fia-7-2923070015",
+          "subject": "Research Methodology [FIA]",
+          "date": "2026-12-14",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2923070015"
+        },
+        {
+          "id": "fia-7-6914000006",
+          "subject": "Marketing Analytics",
+          "date": "2026-12-19",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000006",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 1"
+        },
+        {
+          "id": "fia-7-6914000009",
+          "subject": "Social Media Analytics",
+          "date": "2026-12-26",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "GE",
+          "upc": "6914000009",
+          "isElective": true,
+          "note": "Sem 7 GE Slot 2"
+        }
       ]
     },
     "Bsc Comp Sci": {
       "1": [
-        { "id": "cs-1-2342011104", "subject": "Object Oriented Programming Using Python", "date": "2026-12-07", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342011104" },
-        { "id": "cs-1-2342011102", "subject": "Computer System Architecture", "date": "2026-12-11", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342011102" },
-        { "id": "cs-1-2342011103", "subject": "Mathematics for Computing", "date": "2026-12-14", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342011103" },
-        { "id": "cs-1-6967000002", "subject": "Constitutional Values and Fundamental Duties", "date": "2026-12-21", "startTime": "09:30", "endTime": "10:30", "paperType": "VAC", "upc": "6967000002", "isElective": true, "note": "1 hr regular VAC · Remove if Fit India" },
-        { "id": "cs-1-6904000001", "subject": "Entrepreneurship Essentials - 1", "date": "2026-12-23", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000001", "isElective": true },
-        { "id": "cs-1-2924001002", "subject": "Fundamentals of Organizational Behavior", "date": "2026-12-23", "startTime": "14:30", "endTime": "17:30", "paperType": "GE", "upc": "2924001002", "isElective": true },
-        { "id": "cs-1-2181001001", "subject": "Environmental Science: Theory into Practice - I", "date": "2026-12-26", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2181001001" }
+        {
+          "id": "cs-1-2342011104",
+          "subject": "Object Oriented Programming Using Python",
+          "date": "2026-12-07",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342011104"
+        },
+        {
+          "id": "cs-1-2342011102",
+          "subject": "Computer System Architecture",
+          "date": "2026-12-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342011102"
+        },
+        {
+          "id": "cs-1-2342011103",
+          "subject": "Mathematics for Computing",
+          "date": "2026-12-14",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342011103"
+        },
+        {
+          "id": "cs-1-6967000002",
+          "subject": "Constitutional Values and Fundamental Duties",
+          "date": "2026-12-21",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "VAC",
+          "upc": "6967000002",
+          "isElective": true,
+          "note": "1 hr regular VAC · Remove if Fit India"
+        },
+        {
+          "id": "cs-1-6904000001",
+          "subject": "Entrepreneurship Essentials - 1",
+          "date": "2026-12-23",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000001",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "cs-1-2924001002",
+          "subject": "Fundamentals of Organizational Behavior",
+          "date": "2026-12-23",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "GE",
+          "upc": "2924001002",
+          "isElective": true
+        },
+        {
+          "id": "cs-1-2181001001",
+          "subject": "Environmental Science: Theory into Practice - I",
+          "date": "2026-12-26",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "paperType": "AEC",
+          "upc": "2181001001",
+          "note": "1 hr regular AEC (Part A · 30 marks; 2022–23 repeaters 1h 45m)"
+        }
       ],
       "3": [
-        { "id": "cs-3-2342012301", "subject": "Data Structures", "date": "2026-12-08", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342012301" },
-        { "id": "cs-3-2342012302", "subject": "Operating Systems", "date": "2026-12-10", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342012302" },
-        { "id": "cs-3-2342012305", "subject": "Artificial Intelligence", "date": "2026-12-15", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342012305" },
-        { "id": "cs-3-2343010021", "subject": "Data Mining", "date": "2026-12-18", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2343010021" },
-        { "id": "cs-3-6967000019", "subject": "The Art of Being Happy", "date": "2026-12-21", "startTime": "14:30", "endTime": "15:30", "paperType": "VAC", "upc": "6967000019", "note": "1 hr regular VAC" },
-        { "id": "cs-3-2051002001", "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002001", "isElective": true },
-        { "id": "cs-3-2051002002", "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002002", "isElective": true },
-        { "id": "cs-3-2051002003", "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002003", "isElective": true },
-        { "id": "cs-3-2051002004", "subject": "Hindi D (For Foreign Students Only)", "date": "2026-12-28", "startTime": "09:30", "endTime": "12:30", "paperType": "AEC", "upc": "2051002004", "isElective": true },
-        { "id": "cs-3-2081002002", "subject": "Journalistic Writing in Bengali (-A)", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002002", "isElective": true },
-        { "id": "cs-3-2081002018", "subject": "Journalistic Writing in Telugu (-A)", "date": "2026-12-28", "startTime": "14:30", "endTime": "17:30", "paperType": "AEC", "upc": "2081002018", "isElective": true }
+        {
+          "id": "cs-3-2342012301",
+          "subject": "Data Structures",
+          "date": "2026-12-08",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342012301"
+        },
+        {
+          "id": "cs-3-2342012302",
+          "subject": "Operating Systems",
+          "date": "2026-12-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342012302"
+        },
+        {
+          "id": "cs-3-2342012305",
+          "subject": "Artificial Intelligence",
+          "date": "2026-12-15",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342012305"
+        },
+        {
+          "id": "cs-3-2343010021",
+          "subject": "Data Mining",
+          "date": "2026-12-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2343010021"
+        },
+        {
+          "id": "cs-3-6967000019",
+          "subject": "The Art of Being Happy",
+          "date": "2026-12-21",
+          "startTime": "14:30",
+          "endTime": "15:30",
+          "paperType": "VAC",
+          "upc": "6967000019",
+          "note": "1 hr regular VAC"
+        },
+        {
+          "id": "cs-3-2051002001",
+          "subject": "Hindi A — व्यावहारिक हिंदी (हिंदी क)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002001",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "cs-3-2051002002",
+          "subject": "Hindi B — जनसंचार और रचनात्मक लेखन (हिंदी ख)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002002",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "cs-3-2051002003",
+          "subject": "Hindi C — हिंदी भाषा और तकनीकी (हिंदी ग)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002003",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "cs-3-2051002004",
+          "subject": "Hindi D (For Foreign Students Only)",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "AEC",
+          "upc": "2051002004",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "cs-3-2081002002",
+          "subject": "Journalistic Writing in Bengali (-A)",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002002",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        },
+        {
+          "id": "cs-3-2081002018",
+          "subject": "Journalistic Writing in Telugu (-A)",
+          "date": "2026-12-28",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "paperType": "AEC",
+          "upc": "2081002018",
+          "isElective": true,
+          "note": "2 hr AEC paper (60 marks)"
+        }
       ],
       "5": [
-        { "id": "cs-5-2342013501", "subject": "Algorithms and Advanced Data Structures", "date": "2026-12-04", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342013501" },
-        { "id": "cs-5-2342013504", "subject": "Machine Learning", "date": "2026-12-09", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342013504" },
-        { "id": "cs-5-2342013503", "subject": "Software Engineering", "date": "2026-12-12", "startTime": "09:30", "endTime": "12:30", "paperType": "DSC", "upc": "2342013503" },
-        { "id": "cs-5-2343010010", "subject": "Data Privacy", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2343010010", "isElective": true },
-        { "id": "cs-5-2343010009", "subject": "Data Mining-II", "date": "2026-12-16", "startTime": "09:30", "endTime": "12:30", "paperType": "DSE", "upc": "2343010009", "isElective": true },
-        { "id": "cs-5-6904000001", "subject": "Entrepreneurship Essentials - 1", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6904000001", "isElective": true },
-        { "id": "cs-5-6914000009", "subject": "Social Media Analytics", "date": "2026-12-24", "startTime": "09:30", "endTime": "12:30", "paperType": "GE", "upc": "6914000009", "isElective": true },
-        { "id": "cs-5-2924002008", "subject": "Finance for Non-Finance Executives", "date": "2026-12-24", "startTime": "14:30", "endTime": "17:30", "paperType": "GE", "upc": "2924002008", "isElective": true }
+        {
+          "id": "cs-5-2342013501",
+          "subject": "Algorithms and Advanced Data Structures",
+          "date": "2026-12-04",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342013501"
+        },
+        {
+          "id": "cs-5-2342013504",
+          "subject": "Machine Learning",
+          "date": "2026-12-09",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342013504"
+        },
+        {
+          "id": "cs-5-2342013503",
+          "subject": "Software Engineering",
+          "date": "2026-12-12",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSC",
+          "upc": "2342013503"
+        },
+        {
+          "id": "cs-5-2343010010",
+          "subject": "Data Privacy",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2343010010",
+          "isElective": true
+        },
+        {
+          "id": "cs-5-2343010009",
+          "subject": "Data Mining-II",
+          "date": "2026-12-16",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "DSE",
+          "upc": "2343010009",
+          "isElective": true
+        },
+        {
+          "id": "cs-5-6904000001",
+          "subject": "Entrepreneurship Essentials - 1",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "paperType": "GE",
+          "upc": "6904000001",
+          "isElective": true,
+          "note": "2 hr theory paper (DSSEED 2L+2P · 60 marks)"
+        },
+        {
+          "id": "cs-5-6914000009",
+          "subject": "Social Media Analytics",
+          "date": "2026-12-24",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "paperType": "GE",
+          "upc": "6914000009",
+          "isElective": true
+        },
+        {
+          "id": "cs-5-2924002008",
+          "subject": "Finance for Non-Finance Executives",
+          "date": "2026-12-24",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "GE",
+          "upc": "2924002008",
+          "isElective": true
+        }
       ],
       "7": [
-        { "id": "cs-7-2343010025", "subject": "Compiler Design", "date": "2026-12-07", "startTime": "14:30", "endTime": "17:30", "paperType": "DSC", "upc": "2343010025" },
-        { "id": "cs-7-2343010017", "subject": "Deep Learning", "date": "2026-12-11", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2343010017" },
-        { "id": "cs-7-2343010020", "subject": "Research Methodology", "date": "2026-12-14", "startTime": "14:30", "endTime": "17:30", "paperType": "DSE", "upc": "2343010020" }
+        {
+          "id": "cs-7-2343010025",
+          "subject": "Compiler Design",
+          "date": "2026-12-07",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSC",
+          "upc": "2343010025"
+        },
+        {
+          "id": "cs-7-2343010017",
+          "subject": "Deep Learning",
+          "date": "2026-12-11",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2343010017"
+        },
+        {
+          "id": "cs-7-2343010020",
+          "subject": "Research Methodology",
+          "date": "2026-12-14",
+          "startTime": "14:30",
+          "endTime": "17:30",
+          "paperType": "DSE",
+          "upc": "2343010020"
+        }
       ]
     }
   }

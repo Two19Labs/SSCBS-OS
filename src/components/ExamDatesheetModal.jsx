@@ -4,16 +4,30 @@ import {
   getDefaultExams,
   formatExamDate,
   formatTime12h,
+  minutesToTime24,
   parseTimeToMinutes,
   resolveExamStatus,
 } from '../lib/examDatesheetUtils';
 import './ExamDatesheetModal.css';
 
 const SHIFT_PRESETS = [
-  { id: 'morning', label: 'Morning · 9:30 AM', startTime: '09:30', endTime: '12:30' },
-  { id: 'afternoon', label: 'Afternoon · 2:30 PM', startTime: '14:30', endTime: '17:30' },
-  { id: 'custom', label: 'Custom time', startTime: '', endTime: '' },
+  { id: 'morning', label: 'Morning · 9:30 AM', startTime: '09:30' },
+  { id: 'afternoon', label: 'Afternoon · 2:30 PM', startTime: '14:30' },
+  { id: 'custom', label: 'Custom time', startTime: '' },
 ];
+
+const DURATION_PRESETS = [
+  { minutes: 180, label: '3 hrs' },
+  { minutes: 120, label: '2 hrs' },
+  { minutes: 60, label: '1 hr' },
+  { minutes: 105, label: '1h 45m' },
+];
+
+function getDefaultDurationForType(paperType) {
+  if (paperType === 'VAC') return 60;
+  if (paperType === 'AEC') return 120;
+  return 180;
+}
 
 const PAPER_TYPES = ['DSC', 'DSE', 'GE', 'VAC', 'AEC', 'ER', 'CUSTOM'];
 
@@ -39,6 +53,7 @@ export default function ExamDatesheetModal({
   const [newDate, setNewDate] = useState('2026-12-16');
   const [shiftPreset, setShiftPreset] = useState('morning');
   const [customTime, setCustomTime] = useState('09:30');
+  const [durationMinutes, setDurationMinutes] = useState(180);
   const [newType, setNewType] = useState('CUSTOM');
   const [newUpc, setNewUpc] = useState('');
   const [formError, setFormError] = useState('');
@@ -54,6 +69,7 @@ export default function ExamDatesheetModal({
     setNewDate(todayStr && todayStr >= '2026-12-01' && todayStr <= '2026-12-31' ? todayStr : '2026-12-16');
     setShiftPreset('morning');
     setCustomTime('09:30');
+    setDurationMinutes(180);
     setNewType('CUSTOM');
     setNewUpc('');
     setFormError('');
@@ -91,6 +107,21 @@ export default function ExamDatesheetModal({
   }, [customization, draftRemovedIds, draftAddedExams]);
 
   const hasDraftOrSavedEdits = draftRemovedIds.length > 0 || draftAddedExams.length > 0;
+
+  const resolvedFormWindow = useMemo(() => {
+    const startTime =
+      shiftPreset === 'afternoon'
+        ? '14:30'
+        : shiftPreset === 'custom'
+          ? (/^\d{2}:\d{2}$/.test(customTime) ? customTime : '09:30')
+          : '09:30';
+    const endTime = minutesToTime24(parseTimeToMinutes(startTime) + durationMinutes);
+    return {
+      startTime,
+      endTime,
+      label: `${formatTime12h(startTime)} – ${formatTime12h(endTime)}`,
+    };
+  }, [shiftPreset, customTime, durationMinutes]);
 
   // Escape key handling
   useEffect(() => {
@@ -132,28 +163,17 @@ export default function ExamDatesheetModal({
       return;
     }
 
-    let startTime = '09:30';
-    let endTime = '12:30';
-    if (shiftPreset === 'afternoon') {
-      startTime = '14:30';
-      endTime = '17:30';
-    } else if (shiftPreset === 'custom') {
-      if (!/^\d{2}:\d{2}$/.test(customTime)) {
-        setFormError('Please choose a valid start time.');
-        return;
-      }
-      startTime = customTime;
-      const startMin = parseTimeToMinutes(startTime);
-      const endMin = Math.min(23 * 60 + 59, startMin + 180);
-      endTime = `${String(Math.floor(endMin / 60)).padStart(2, '0')}:${String(endMin % 60).padStart(2, '0')}`;
+    if (shiftPreset === 'custom' && !/^\d{2}:\d{2}$/.test(customTime)) {
+      setFormError('Please choose a valid start time.');
+      return;
     }
 
     const customEntry = {
       id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       subject: cleanSubject,
       date: newDate,
-      startTime,
-      endTime,
+      startTime: resolvedFormWindow.startTime,
+      endTime: resolvedFormWindow.endTime,
       paperType: newType,
       upc: newUpc.trim(),
       isCustom: true,
@@ -300,7 +320,11 @@ export default function ExamDatesheetModal({
                       <select
                         id="examAddType"
                         value={newType}
-                        onChange={(e) => setNewType(e.target.value)}
+                        onChange={(e) => {
+                          const nextType = e.target.value;
+                          setNewType(nextType);
+                          setDurationMinutes(getDefaultDurationForType(nextType));
+                        }}
                       >
                         {PAPER_TYPES.map((t) => (
                           <option key={t} value={t}>{t}</option>
@@ -329,6 +353,24 @@ export default function ExamDatesheetModal({
                             onChange={(e) => setCustomTime(e.target.value)}
                           />
                         )}
+                      </div>
+                    </div>
+                    <div className="exam-field exam-field-wide">
+                      <label>
+                        Duration
+                        <span className="exam-duration-preview">({resolvedFormWindow.label})</span>
+                      </label>
+                      <div className="exam-shift-pills">
+                        {DURATION_PRESETS.map((dur) => (
+                          <button
+                            key={dur.minutes}
+                            type="button"
+                            className={`exam-shift-chip ${durationMinutes === dur.minutes ? 'active' : ''}`}
+                            onClick={() => setDurationMinutes(dur.minutes)}
+                          >
+                            {dur.label}
+                          </button>
+                        ))}
                       </div>
                     </div>
                     <div className="exam-field exam-field-wide">
@@ -397,9 +439,7 @@ export default function ExamDatesheetModal({
                         <div className="exam-row-datetime">
                           <div className="exam-row-date">{fmt.short}</div>
                           <div className="exam-row-time">
-                            {formatTime12h(exam.startTime)}
-                            {exam.paperType === 'VAC' && exam.endTime === '10:30' ? ' – 10:30 AM' : ''}
-                            {exam.paperType === 'VAC' && exam.endTime === '15:30' ? ' – 3:30 PM' : ''}
+                            {exam.timeRangeLabel || `${formatTime12h(exam.startTime)} – ${formatTime12h(exam.endTime)}`}
                           </div>
                         </div>
 
@@ -413,6 +453,9 @@ export default function ExamDatesheetModal({
                             )}
                             {isDone && <span className="exam-status-badge done">DONE</span>}
                             <span className="exam-type-badge">{exam.paperType}</span>
+                            {exam.durationLabel && (
+                              <span className="exam-duration-badge">{exam.durationLabel}</span>
+                            )}
                             {exam.isCustom && <span className="exam-type-badge custom">CUSTOM</span>}
                             {exam.upc && <span className="exam-upc-tag">{exam.upc}</span>}
                             {isSameSlotMulti && !isDone && (

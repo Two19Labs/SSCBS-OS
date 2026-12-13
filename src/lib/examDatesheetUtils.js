@@ -81,6 +81,10 @@ export function normalizeExamEntry(raw, isCustom = Boolean(raw?.isCustom)) {
   const startMin = parseTimeToMinutes(startTime);
   const hasExplicitEnd = /^\d{2}:\d{2}$/.test(raw?.endTime || '') && parseTimeToMinutes(raw.endTime) > startMin;
   const endTime = hasExplicitEnd ? raw.endTime : minutesToTime24(startMin + 180);
+  const endMin = parseTimeToMinutes(endTime);
+  const durationMinutes = Math.max(0, endMin - startMin);
+  const startLabel = formatTime12h(startTime);
+  const endLabel = formatTime12h(endTime);
 
   return {
     id: String(raw?.id || `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
@@ -88,8 +92,11 @@ export function normalizeExamEntry(raw, isCustom = Boolean(raw?.isCustom)) {
     date: String(raw?.date || '').trim(),
     startTime,
     endTime,
-    startLabel: formatTime12h(startTime),
-    endLabel: formatTime12h(endTime),
+    startLabel,
+    endLabel,
+    durationMinutes,
+    durationLabel: formatDurationCompact(durationMinutes),
+    timeRangeLabel: `${startLabel} – ${endLabel}`,
     paperType: String(raw?.paperType || (isCustom ? 'CUSTOM' : 'DSC')).trim().toUpperCase(),
     upc: String(raw?.upc || '').trim(),
     isElective: Boolean(raw?.isElective),
@@ -142,6 +149,9 @@ export function groupExamsBySlot(exams) {
         endTime: exam.endTime,
         startLabel: exam.startLabel,
         endLabel: exam.endLabel,
+        durationLabel: exam.durationLabel,
+        timeRangeLabel: exam.timeRangeLabel,
+        hasMixedDurations: false,
         exams: [],
       });
     }
@@ -151,6 +161,13 @@ export function groupExamsBySlot(exams) {
     if (parseTimeToMinutes(exam.endTime) > parseTimeToMinutes(slot.endTime)) {
       slot.endTime = exam.endTime;
       slot.endLabel = exam.endLabel;
+      slot.durationLabel = formatDurationCompact(
+        parseTimeToMinutes(slot.endTime) - parseTimeToMinutes(slot.startTime)
+      );
+      slot.timeRangeLabel = `${slot.startLabel} – ${slot.endLabel}`;
+    }
+    if (slot.exams.some((item) => item.endTime !== slot.endTime)) {
+      slot.hasMixedDurations = true;
     }
   }
   return Array.from(slotsMap.values());

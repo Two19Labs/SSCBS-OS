@@ -131,6 +131,54 @@ test('Live exam window, VAC 1h window, and early all_done state resolve accurate
   assert.equal(doneEarly.remainingCount, 0);
 });
 
+test('Verified DU exam durations apply across VAC, AEC (EVS/Hindi/MIL), GE (DSSEED/Analytics), and DSC/DSE', () => {
+  const bms1 = buildEffectiveExams('BMS', '1', null);
+  const byUpc1 = new Map(bms1.map((e) => [e.upc, e]));
+
+  // DSC (3h)
+  assert.equal(byUpc1.get('2922061101').endTime, '12:30');
+  assert.equal(byUpc1.get('2922061101').durationMinutes, 180);
+  assert.equal(byUpc1.get('2922061101').timeRangeLabel, '9:30 AM – 12:30 PM');
+
+  // VAC (1h)
+  assert.equal(byUpc1.get('6967000002').endTime, '10:30');
+  assert.equal(byUpc1.get('6967000002').durationLabel, '1h');
+  assert.equal(byUpc1.get('6967000002').timeRangeLabel, '9:30 AM – 10:30 AM');
+
+  // GE DSSEED (2L+2P = 2h) vs Analytics/Commerce GE (3L = 3h)
+  assert.equal(byUpc1.get('6904000001').endTime, '11:30');
+  assert.equal(byUpc1.get('6904000001').durationLabel, '2h');
+  assert.equal(byUpc1.get('6904000001').timeRangeLabel, '9:30 AM – 11:30 AM');
+  assert.equal(byUpc1.get('6914000001').endTime, '12:30');
+  assert.equal(byUpc1.get('2414001002').endTime, '12:30');
+
+  // AEC EVS-I (1h regular Part A)
+  assert.equal(byUpc1.get('2181001001').endTime, '10:30');
+  assert.equal(byUpc1.get('2181001001').durationLabel, '1h');
+
+  // BMS Sem 3 & BBA FIA Sem 3 (EVS-II = 1h, Hindi = 2h, Tamil = 2h afternoon, DSC/DSE = 3h)
+  const bms3 = buildEffectiveExams('BMS', '3', null);
+  const byUpc3 = new Map(bms3.map((e) => [e.upc, e]));
+  assert.equal(byUpc3.get('2181002001').endTime, '10:30');
+  assert.equal(byUpc3.get('2051002001').endTime, '11:30');
+  assert.equal(byUpc3.get('2081002017').startTime, '14:30');
+  assert.equal(byUpc3.get('2081002017').endTime, '16:30');
+  assert.equal(byUpc3.get('2081002017').timeRangeLabel, '2:30 PM – 4:30 PM');
+
+  // Shared Dec 28 morning slot mixes 1h EVS-II and 2h Hindi until trimmed
+  const dec28Status = resolveExamStatus(bms3, '2026-12-27', 20 * 60);
+  assert.equal(dec28Status.nextSlot.date, '2026-12-28');
+  assert.equal(dec28Status.nextSlot.hasMixedDurations, true);
+
+  // Removing Hindi leaves only 1h EVS-II with exact 9:30 AM – 10:30 AM window
+  const evsOnly = buildEffectiveExams('BMS', '3', {
+    removedIds: ['bms-3-2051002001', 'bms-3-2051002002', 'bms-3-2051002003', 'bms-3-2051002004'],
+  });
+  const evsOnlyStatus = resolveExamStatus(evsOnly, '2026-12-27', 20 * 60);
+  assert.equal(evsOnlyStatus.nextSlot.hasMixedDurations, false);
+  assert.equal(evsOnlyStatus.nextSlot.timeRangeLabel, '9:30 AM – 10:30 AM');
+});
+
 test('Formatting & key helpers behave deterministically', () => {
   assert.equal(getProgramKey('BBA FIA', '3'), 'BBA FIA::3::dec-2026');
   assert.equal(formatTime12h('09:30'), '9:30 AM');

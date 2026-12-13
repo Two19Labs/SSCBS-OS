@@ -437,7 +437,10 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
                   {examStatus.nextSlot.exams.length > 1 ? ` (+${examStatus.nextSlot.exams.length - 1} more)` : ''}
                 </span>
                 <span className="live-next-time">
-                  {formatExamDate(examStatus.nextSlot.date).short} · {examStatus.nextSlot.startLabel}
+                  {formatExamDate(examStatus.nextSlot.date).short} ·{' '}
+                  {examStatus.nextSlot.hasMixedDurations
+                    ? `${examStatus.nextSlot.startLabel} (varies)`
+                    : `${examStatus.nextSlot.startLabel} – ${examStatus.nextSlot.endLabel}`}
                 </span>
               </div>
             )}
@@ -454,23 +457,26 @@ export default function HomeDashboard({ onNavigate, onOpenProfile }) {
         const topLabel = examStatus.state === 'today'
           ? `● EXAM TODAY · ${examStatus.countdownLabel}`
           : `● NEXT EXAM${examStatus.countdownLabel ? ` · ${examStatus.countdownLabel}` : ''}`;
+        const slotWindowLabel = slot.hasMixedDurations
+          ? `${slot.startLabel} (varies)`
+          : `${slot.startLabel} – ${slot.endLabel}`;
 
         return (
           <div className="home-live-card is-exam-season">
             <div className="live-topline">
               <span className="micro-label exam">{topLabel}</span>
-              <span className="exam-window-pill">{fmt.short.toUpperCase()} · {slot.startLabel}</span>
+              <span className="exam-window-pill">{fmt.short.toUpperCase()} · {slotWindowLabel}</span>
             </div>
             <div className="live-subject">
               {extraCount > 0 ? `${primary.subject} (+${extraCount} more)` : primary.subject}
             </div>
             <div className="live-meta">
               {extraCount > 0
-                ? `${slot.exams.length} elective options share this ${slot.startLabel} slot — open datesheet to remove extras you didn't opt for.`
+                ? `${slot.exams.length} options share this ${slot.startLabel} slot — open datesheet to remove extras you didn't opt for.`
                 : [
                     primary.paperType,
                     primary.upc ? `UPC ${primary.upc}` : null,
-                    `Starts ${slot.startLabel}`,
+                    primary.durationLabel ? `${primary.durationLabel} paper` : null,
                     `${examStatus.completedCount}/${examStatus.totalCount} done`,
                   ].filter(Boolean).join(' · ')}
             </div>
